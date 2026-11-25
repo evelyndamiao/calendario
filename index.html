@@ -666,7 +666,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 6;
+window.CONECTA_SEED_VERSION = 7;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -695,6 +695,7 @@ window.CONECTA_PUBLICOS = [
   "Financeiro",
   "Pós-venda",
   "Suprimentos",
+  "Obras",
   "Pet",
   "Mulheres",
   "Homens",
@@ -1329,7 +1330,7 @@ window.CONECTA_SEED = [
   }
 ];
 
-/* Pessoas — planilha "Controle de Vendedores — Time DREAM": aba PJ (vendedores, 17/11/2026) e aba CLT (18/11/2026); admissões de Carlos Eduardo Mota e Zenita Haveroth Rocha informadas pelo RH em 18/11/2026.
+/* Pessoas — planilha "Controle de Vendedores — Time DREAM": aba PJ (vendedores, 17/11/2026) e aba CLT (18/11/2026); admissões de Carlos Eduardo Mota e Zenita Haveroth Rocha informadas pelo RH em 18/11/2026; planilha ANIVERSÁRIOS (25/11/2026): Leonardo, Marcos e Gilmar.
    Por privacidade, só dia e mês do nascimento são guardados. */
 window.CONECTA_COLABORADORES_SEED = [
  {
@@ -1742,6 +1743,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-clt-44",
+  "nome": "Gilmar Vicente Machado",
+  "area": "Logística e motoristas",
+  "gestor": "",
+  "aniversario": "09-12",
+  "admissao": "2026-11-25",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Auxiliar de Logística",
+  "alerta": "",
+  "desdeVersao": 7
+ },
+ {
   "id": "pes-vend-31",
   "nome": "Giovane Samuel Vaz Franco de Oliveira",
   "area": "Comercial / Vendas — Time GERAÇÃO",
@@ -1982,6 +1996,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-clt-42",
+  "nome": "Leonardo Rodrigues Lapezack Banhos",
+  "area": "Obras",
+  "gestor": "",
+  "aniversario": "06-05",
+  "admissao": "2026-11-24",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Coordenador de O&M",
+  "alerta": "",
+  "desdeVersao": 7
+ },
+ {
   "id": "pes-clt-20",
   "nome": "Leticia Rodrigues de Oliveira",
   "area": "Engenharia",
@@ -2052,6 +2079,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "",
   "alerta": ""
+ },
+ {
+  "id": "pes-clt-43",
+  "nome": "Marcos Pereira Martins",
+  "area": "Obras",
+  "gestor": "",
+  "aniversario": "04-07",
+  "admissao": "2026-11-24",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Coordenador de O&M",
+  "alerta": "",
+  "desdeVersao": 7
  },
  {
   "id": "pes-clt-23",
@@ -3922,7 +3962,7 @@ window.CONECTA_COLABORADORES_SEED = [
       if (!c.ativo || !c.nome) return;
       var rotArea = c.area ? " (" + c.area + ")" : "";
       var pub = publicoDaArea(c.area).slice();
-      if ((nomesGestores[norm(c.nome)] || /^l[ií]der/i.test(c.cargo)) && pub.indexOf("Liderança") === -1) pub.push("Liderança");
+      if ((nomesGestores[norm(c.nome)] || /^(l[ií]der|coordenador|supervisor|gerente)/i.test(c.cargo)) && pub.indexOf("Liderança") === -1) pub.push("Liderança");
       var sufV = c.vinculo ? " (" + c.vinculo + ")" : "";
       var infoV = c.vinculo === "CLT" ? " Vínculo: CLT" + (c.cargo ? " — " + c.cargo : "") + "." : c.vinculo === "PJ" ? " Vínculo: PJ (prestador de serviço)." : "";
       var quemAssina = c.gestor ? "pelo gestor " + c.gestor : "pela liderança";
