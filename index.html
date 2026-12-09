@@ -593,6 +593,8 @@ textarea.input { resize: vertical; min-height: 80px; }
 .pes-seg button.ativo em { color: #ffe3f1; }
 .pes-ev .vb { font-size: 9.5px; padding: 2px 4px; margin-left: 2px; }
 .chip .vb { font-size: 9px; padding: 1px 4px; vertical-align: 1px; }
+.form .pes-check { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
+.form .pes-check input { width: 18px; height: 18px; flex: none; margin-top: 2px; padding: 0; }
 
 </style>
 </head>
@@ -4344,12 +4346,148 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
     sincronizarPessoas(); salvar();
     return { incluidos: novos.length - atualizados, atualizados: atualizados, erros: erros };
   }
-  function exportarCSV() {
-    var linhas = ["Nome;Área;Aniversário (dd/mm);Admissão (dd/mm/aaaa);Gestor;Vínculo;Cargo;Ativo"];
-    estado.colaboradores.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); }).forEach(function (c) {
-      linhas.push([c.nome, c.area, mmddValido(c.aniversario) ? fmtMMDD(c.aniversario) : "", c.admissao ? fmtData(c.admissao) : "", c.gestor, c.vinculo, c.cargo, c.ativo ? "sim" : "não"].map(function (x) { return String(x).replace(/;/g, ","); }).join(";"));
+  /* ---------------- Exportação de pessoas (Excel .xlsx ou CSV) ---------------- */
+  function filtrarColab(cs, q, fv) {
+    var nq = norm(q || "").trim();
+    return cs.filter(function (c) {
+      if (fv === "nd" ? c.vinculo : fv && c.vinculo !== fv) return false;
+      return !nq || norm(c.nome + " " + c.area + " " + c.gestor + " " + c.cargo + " " + c.vinculo).indexOf(nq) > -1;
     });
-    baixar("catarinnas-conecta-colaboradores.csv", "﻿" + linhas.join("\r\n"), "text/csv;charset=utf-8");
+  }
+  function colabOrdenados() { return estado.colaboradores.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); }); }
+  var COLS_EXPORT = [
+    { t: "Nome", w: 38, v: function (c) { return c.nome; } },
+    { t: "Vínculo", w: 9, v: function (c) { return c.vinculo || ""; } },
+    { t: "Área / Time", w: 34, v: function (c) { return c.area; } },
+    { t: "Cargo", w: 32, v: function (c) { return c.cargo; } },
+    { t: "Gestor(a)", w: 32, v: function (c) { return c.gestor; } },
+    { t: "Aniversário (dd/mm)", w: 12, v: function (c) { return mmddValido(c.aniversario) ? fmtMMDD(c.aniversario) : ""; } },
+    { t: "Admissão / registro", w: 13, v: function (c) { return c.admissao ? fmtData(c.admissao) : ""; } },
+    { t: "Tempo de casa em " + ANO_BASE, w: 13, v: function (c) { var a = c.admissao ? ANO_BASE - Number(c.admissao.slice(0, 4)) : null; return a >= 1 ? a + (a > 1 ? " anos" : " ano") : ""; } },
+    { t: "Ativo", w: 7, v: function (c) { return c.ativo ? "Sim" : "Não"; } },
+    { t: "Alerta", w: 60, v: function (c) { return c.alerta || ""; } }
+  ];
+  function exportarCSV(lista) {
+    var linhas = [COLS_EXPORT.map(function (k) { return k.t; }).join(";")];
+    (lista || colabOrdenados()).forEach(function (c) {
+      linhas.push(COLS_EXPORT.map(function (k) { return String(k.v(c)).replace(/[;\r\n]+/g, ", "); }).join(";"));
+    });
+    baixar("catarinnas-conecta-pessoas.csv", "﻿" + linhas.join("\r\n"), "text/csv;charset=utf-8");
+  }
+
+  // ---- gerador mínimo de .xlsx (ZIP sem compressão + SpreadsheetML) ----
+  var CRC_T = null;
+  function crc32(b) {
+    if (!CRC_T) { CRC_T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+    var crc = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) crc = CRC_T[(crc ^ b[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(arquivos) { // [{nome, texto}]
+    var enc = new TextEncoder(), partes = [], central = [], off = 0;
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    arquivos.forEach(function (f) {
+      var nome = enc.encode(f.nome), dados = enc.encode(f.texto), crc = crc32(dados);
+      var loc = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(dados.length), u32(dados.length), u16(nome.length), u16(0));
+      partes.push(new Uint8Array(loc), nome, dados);
+      central.push({ nome: nome, crc: crc, tam: dados.length, off: off });
+      off += loc.length + nome.length + dados.length;
+    });
+    var inicioCentral = off, tamCentral = 0;
+    central.forEach(function (c) {
+      var h = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(c.crc), u32(c.tam), u32(c.tam), u16(c.nome.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(c.off));
+      partes.push(new Uint8Array(h), c.nome); tamCentral += h.length + c.nome.length;
+    });
+    partes.push(new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(central.length), u16(central.length), u32(tamCentral), u32(inicioCentral), u16(0))));
+    return new Blob(partes, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  function xmlEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
+  function colLetra(i) { var s = ""; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  function gerarXLSX(lista, titulo) {
+    var nC = COLS_EXPORT.length, ult = colLetra(nC - 1), nL = lista.length + 1;
+    var linhas = [];
+    linhas.push('<row r="1" ht="30" customHeight="1">' + COLS_EXPORT.map(function (k, j) { return '<c r="' + colLetra(j) + '1" t="inlineStr" s="1"><is><t>' + xmlEsc(k.t) + "</t></is></c>"; }).join("") + "</row>");
+    lista.forEach(function (c, i) {
+      var r = i + 2;
+      linhas.push('<row r="' + r + '">' + COLS_EXPORT.map(function (k, j) {
+        var v = k.v(c), st = j === 9 && v ? 3 : (j === 1 || j === 5 || j === 6 || j === 7 || j === 8 ? 4 : 2);
+        if (v === "" || v == null) return '<c r="' + colLetra(j) + r + '" s="' + st + '"/>';
+        return '<c r="' + colLetra(j) + r + '" t="inlineStr" s="' + st + '"><is><t xml:space="preserve">' + xmlEsc(v) + "</t></is></c>";
+      }).join("") + "</row>");
+    });
+    var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<dimension ref="A1:' + ult + nL + '"/>' +
+      '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="15"/>' +
+      "<cols>" + COLS_EXPORT.map(function (k, j) { return '<col min="' + (j + 1) + '" max="' + (j + 1) + '" width="' + k.w + '" customWidth="1"/>'; }).join("") + "</cols>" +
+      "<sheetData>" + linhas.join("") + "</sheetData>" +
+      '<autoFilter ref="A1:' + ult + nL + '"/>' +
+      '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
+      '<pageSetup orientation="landscape" fitToHeight="0"/>' +
+      "</worksheet>";
+    var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><sz val="10"/><color rgb="FFB91C1C"/><name val="Arial"/></font></fonts>' +
+      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE51786"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFE5E7EB"/></left><right style="thin"><color rgb="FFE5E7EB"/></right><top style="thin"><color rgb="FFE5E7EB"/></top><bottom style="thin"><color rgb="FFE5E7EB"/></bottom><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="5">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      "</cellXfs>" +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+      "</styleSheet>";
+    var nomeAba = xmlEsc(String(titulo || "Pessoas").slice(0, 31).replace(/[\\\/\?\*\[\]:]/g, " "));
+    return zipStore([
+      { nome: "[Content_Types].xml", texto: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+      { nome: "_rels/.rels", texto: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { nome: "xl/workbook.xml", texto: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + nomeAba + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'' + nomeAba + "'!$A$1:$" + ult + "$" + nL + "</definedName></definedNames></workbook>" },
+      { nome: "xl/_rels/workbook.xml.rels", texto: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+      { nome: "xl/styles.xml", texto: styles },
+      { nome: "xl/worksheets/sheet1.xml", texto: sheet }
+    ]);
+  }
+  function baixarBlob(nome, blob) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = nome; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function abrirExportarPessoas() {
+    var todos = colabOrdenados(), fv = ui.pesVinc || "", q = ui.pesBusca || "";
+    var filtrados = filtrarColab(todos, q, fv);
+    var temFiltro = !!(fv || norm(q).trim());
+    var rotFiltro = (fv === "CLT" ? "só CLT" : fv === "PJ" ? "só PJ" : fv === "nd" ? "sem vínculo" : "todos os vínculos") + (norm(q).trim() ? " · busca “" + esc(q) + "”" : "");
+    var html = '<div class="modal-cab" style="--faixa:' + CAT.pessoas.cor + '"><div class="faixa"></div><h2 id="modalTitulo">Exportar pessoas</h2>' +
+      '<button class="btn btn-icone btn-texto modal-fechar" data-fechar aria-label="Fechar">' + ic("x") + "</button></div>" +
+      '<div class="modal-corpo"><div class="form">' +
+      '<div class="full"><div class="form-rot">Quem exportar</div><div class="pes-cfg">' +
+      '<label class="pes-check"><input type="radio" name="expQuem" value="todos"' + (temFiltro ? "" : " checked") + '><span><b>Todas as pessoas (' + todos.length + ")</b><small>Cadastro completo, em ordem alfabética.</small></span></label>" +
+      (temFiltro ? '<label class="pes-check"><input type="radio" name="expQuem" value="filtro" checked><span><b>Só o filtro atual (' + filtrados.length + ")</b><small>" + rotFiltro + "</small></span></label>" : "") +
+      "</div></div>" +
+      '<div class="full"><div class="form-rot">Formato</div><div class="pes-cfg">' +
+      '<label class="pes-check"><input type="radio" name="expFmt" value="xlsx" checked><span><b>Excel (.xlsx)</b><small>Abre formatado no Excel e no Google Planilhas, com filtro e cabeçalho fixo.</small></span></label>' +
+      '<label class="pes-check"><input type="radio" name="expFmt" value="csv"><span><b>CSV</b><small>Texto separado por ponto e vírgula, para importar em outros sistemas.</small></span></label>' +
+      "</div></div>" +
+      '<p class="sub full" style="margin:0">Colunas: nome, vínculo, área/time, cargo, gestor(a), aniversário (dia e mês), admissão, tempo de casa, ativo e alerta. O arquivo contém dados pessoais: guarde e compartilhe com cuidado.</p>' +
+      "</div></div>" +
+      '<div class="modal-rodape"><button class="btn" data-fechar>Cancelar</button><button class="btn btn-primario" id="btnExpPes">' + ic("download") + " Exportar</button></div>";
+    abrirModal(html);
+    $("#btnExpPes").onclick = function () {
+      var quem = (document.querySelector('input[name="expQuem"]:checked') || {}).value || "todos";
+      var fmt = (document.querySelector('input[name="expFmt"]:checked') || {}).value || "xlsx";
+      var lista = quem === "filtro" ? filtrados : todos;
+      if (!lista.length) { toast("Não há pessoas para exportar com esse filtro.", "erro"); return; }
+      var sufixo = quem === "filtro" ? "-filtro" : "";
+      if (fmt === "csv") exportarCSV(lista);
+      else baixarBlob("catarinnas-conecta-pessoas" + sufixo + ".xlsx", gerarXLSX(lista, "Pessoas"));
+      fecharModal();
+      toast(lista.length + " pessoa(s) exportada(s) em " + (fmt === "csv" ? "CSV" : "Excel") + ".", "ok");
+    };
   }
 
   function eventosPessoasDoMes(mes, ano) {
@@ -4398,7 +4536,7 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
       '<p class="sub" style="margin:0">Cadastre quem faz a Catarinna’s acontecer. Aniversários, tempo de casa e boas-vindas entram sozinhos no calendário de ' + ANO_BASE + ", com lembretes e exportação para o Google Agenda.</p></div>" +
       '<div class="pes-acoes"><button class="btn btn-primario" data-acao="novo-colab">' + ic("plus") + " Adicionar pessoa</button>" +
       '<button class="btn" data-acao="importar-colab">' + ic("upload") + " Importar lista</button>" +
-      (cs.length ? '<button class="btn" data-acao="exportar-colab">' + ic("download") + " Exportar CSV</button>" : "") + "</div></section>";
+      '<button class="btn btn-amarelo" data-acao="exportar-colab"' + (cs.length ? "" : " disabled") + ">" + ic("download") + " Exportar pessoas</button>" + "</div></section>";
 
     html += '<section class="kpis kpis-4">' +
       kpi("Pessoas ativas", ativos, nCLT + " CLT · " + nPJ + " PJ" + (nND ? " · " + nND + " sem vínculo" : "") + (cs.length - ativos ? " · " + (cs.length - ativos) + " inativas" : ""), "users", CAT.pessoas.cor, "") +
@@ -4447,11 +4585,7 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
     return '<label class="pes-check"><input type="checkbox" data-pcfg="' + k + '"' + (v ? " checked" : "") + "><span><b>" + t + "</b><small>" + d + "</small></span></label>";
   }
   function listaColabHTML(cs, q) {
-    var nq = norm(q).trim(), fv = ui.pesVinc || "";
-    var lista = cs.filter(function (c) {
-      if (fv === "nd" ? c.vinculo : fv && c.vinculo !== fv) return false;
-      return !nq || norm(c.nome + " " + c.area + " " + c.gestor + " " + c.cargo + " " + c.vinculo).indexOf(nq) > -1;
-    });
+    var lista = filtrarColab(cs, q, ui.pesVinc || "");
     if (!cs.length) return '<div class="vazio">Ninguém cadastrado ainda.<br><button class="btn btn-p btn-primario" data-acao="novo-colab" style="margin-top:10px">' + ic("plus") + " Adicionar a primeira pessoa</button></div>";
     if (!lista.length) return '<div class="vazio">Nenhum resultado para a busca ou o filtro.</div>';
     return lista.map(function (c) {
@@ -4617,7 +4751,7 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
       case "exportar-ics": abrirExportacao(); break;
       case "novo-colab": abrirFormColab(null); break;
       case "importar-colab": abrirImportacao(); break;
-      case "exportar-colab": exportarCSV(); toast("Lista exportada em CSV (abre no Excel).", "ok"); break;
+      case "exportar-colab": abrirExportarPessoas(); break;
       case "ics-teste": var t = porId("teste-calendario"); if (t) { baixar("teste-catarinnas-conecta.ics", gerarICS([t]), "text/calendar;charset=utf-8"); toast("Arquivo .ics do evento de teste gerado.", "ok"); } break;
       case "pedir-permissao":
         pedirPermissao().then(function (p) {
