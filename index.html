@@ -666,7 +666,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 7;
+window.CONECTA_SEED_VERSION = 9;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -1330,7 +1330,7 @@ window.CONECTA_SEED = [
   }
 ];
 
-/* Pessoas — planilha "Controle de Vendedores — Time DREAM": aba PJ (vendedores, 17/11/2026) e aba CLT (18/11/2026); admissões de Carlos Eduardo Mota e Zenita Haveroth Rocha informadas pelo RH em 18/11/2026; planilha ANIVERSÁRIOS (25/11/2026): Leonardo, Marcos e Gilmar.
+/* Pessoas — planilha "Controle de Vendedores — Time DREAM": aba PJ (vendedores, 17/11/2026) e aba CLT (18/11/2026); admissões de Carlos Eduardo Mota e Zenita Haveroth Rocha informadas pelo RH em 18/11/2026; planilha ANIVERSÁRIOS (25/11/2026): Leonardo, Marcos e Gilmar; planilha ANIVERSÁRIOS (07/12/2026): Jaqueline, Matheus, Maicon Willian e Paloma; escalação dos times GERAÇÃO, HUNTERS, PERFORMANCE e SINERGIA (09/12/2026).
    Por privacidade, só dia e mês do nascimento são guardados. */
 window.CONECTA_COLABORADORES_SEED = [
  {
@@ -1358,6 +1358,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n06",
+  "nome": "Ana Laura de Campos Pereira",
+  "area": "Comercial / Vendas — Time HUNTERS",
+  "gestor": "Cicero Rhuan de Souza Pereira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultora",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-clt-02",
   "nome": "Andre Luciano Mello de Oliveira",
   "area": "Logística e motoristas",
@@ -1368,6 +1381,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Líder de Logística",
   "alerta": ""
+ },
+ {
+  "id": "pes-pj-n13",
+  "nome": "Andrei Laguna",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor(a)",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-01",
@@ -1391,7 +1417,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time GERAÇÃO de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-44",
@@ -1403,7 +1430,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time SINERGIA de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-03",
@@ -1438,8 +1466,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-19",
@@ -1481,14 +1510,15 @@ window.CONECTA_COLABORADORES_SEED = [
  {
   "id": "pes-vend-20",
   "nome": "Cicero Rhuan de Souza Pereira",
-  "area": "Comercial / Vendas — Time ELITE",
-  "gestor": "Gabriel Moreli Machado Oliveira",
+  "area": "Comercial / Vendas — Time HUNTERS",
+  "gestor": "Adriano da Silva Tiburcio",
   "aniversario": "08-30",
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Coordenador do Time HUNTERS",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-45",
@@ -1499,8 +1529,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-05",
@@ -1551,6 +1582,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n01",
+  "nome": "Dieiksom Douglas Farias",
+  "area": "Comercial / Vendas — Time GERAÇÃO",
+  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor(a)",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário). Na escalação aparece como “Dieik Catarinnas”.",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-vend-37",
   "nome": "Eduardo de Mattos Bau",
   "area": "Comercial / Vendas — Time PERFORMANCE",
@@ -1559,8 +1603,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Coordenador do Time PERFORMANCE",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-03",
@@ -1575,6 +1620,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n08",
+  "nome": "Elias da Silva Antunes",
+  "area": "Comercial / Vendas — Time HUNTERS",
+  "gestor": "Cicero Rhuan de Souza Pereira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-clt-07",
   "nome": "Enderson Rodrigo Pereira",
   "area": "Técnicos e eletricistas",
@@ -1585,6 +1643,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Instalador de Sistemas Fotovoltaicos",
   "alerta": ""
+ },
+ {
+  "id": "pes-pj-n02",
+  "nome": "Eridan da Silva Souza Borba",
+  "area": "Comercial / Vendas — Time GERAÇÃO",
+  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor(a)",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-08",
@@ -1601,14 +1672,15 @@ window.CONECTA_COLABORADORES_SEED = [
  {
   "id": "pes-vend-28",
   "nome": "Ester Pereira da Silva",
-  "area": "Comercial / Vendas — Time GERAÇÃO",
-  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "area": "Comercial / Vendas — Time HUNTERS",
+  "gestor": "Cicero Rhuan de Souza Pereira",
   "aniversario": "08-17",
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultora",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-09",
@@ -1631,8 +1703,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-29",
@@ -1643,8 +1716,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor — Diamante",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-10",
@@ -1673,14 +1747,15 @@ window.CONECTA_COLABORADORES_SEED = [
  {
   "id": "pes-vend-30",
   "nome": "Gabriel dos Santos Roza",
-  "area": "Comercial / Vendas — Time GERAÇÃO",
-  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
   "aniversario": "04-06",
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-22",
@@ -1715,8 +1790,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-46",
@@ -1727,8 +1803,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-47",
@@ -1740,7 +1817,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time SINERGIA de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-44",
@@ -1764,8 +1842,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Coordenador do Time GERAÇÃO",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-48",
@@ -1777,7 +1856,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time SINERGIA de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-49",
@@ -1788,8 +1868,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-12",
@@ -1814,6 +1895,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "",
   "alerta": ""
+ },
+ {
+  "id": "pes-pj-n09",
+  "nome": "Gustavo Luciano Brunken",
+  "area": "Comercial / Vendas — Time PERFORMANCE",
+  "gestor": "Eduardo de Mattos Bau",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-13",
@@ -1861,7 +1955,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time PERFORMANCE de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-23",
@@ -1900,6 +1995,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-clt-45",
+  "nome": "Jaqueline Alves Garcia",
+  "area": "Administrativo",
+  "gestor": "",
+  "aniversario": "02-12",
+  "admissao": "2026-11-27",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Aux. Administrativo (Jurídico)",
+  "alerta": "",
+  "desdeVersao": 8
+ },
+ {
   "id": "pes-clt-17",
   "nome": "Jeferson de Souza da Conceição",
   "area": "Técnicos e eletricistas",
@@ -1932,8 +2040,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Coordenador do Time SINERGIA",
+  "alerta": "",
+  "desdeVersao": 9
+ },
+ {
+  "id": "pes-pj-n11",
+  "nome": "Joelcio Kotviski",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-07",
@@ -1948,6 +2070,45 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n07",
+  "nome": "Jorge Michael da Silva Duarte",
+  "area": "Comercial / Vendas — Time HUNTERS",
+  "gestor": "Cicero Rhuan de Souza Pereira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
+ },
+ {
+  "id": "pes-pj-n12",
+  "nome": "João Batista Alves",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
+ },
+ {
+  "id": "pes-pj-n04",
+  "nome": "Julia Rodrigues Camelim",
+  "area": "Comercial / Vendas — Time GERAÇÃO",
+  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultora",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-vend-41",
   "nome": "Juliana da Cunha Brunken",
   "area": "Comercial / Vendas — Time PERFORMANCE",
@@ -1957,7 +2118,21 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time PERFORMANCE de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
+ },
+ {
+  "id": "pes-pj-n10",
+  "nome": "Kauan Santos",
+  "area": "Comercial / Vendas — Time PERFORMANCE",
+  "gestor": "Eduardo de Mattos Bau",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário). Confirme o nome completo.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-19",
@@ -1982,6 +2157,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "",
   "alerta": ""
+ },
+ {
+  "id": "pes-pj-n14",
+  "nome": "Lazaro Godoi Chaves",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-09",
@@ -2057,6 +2245,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-clt-47",
+  "nome": "Maicon Willian Ferreira",
+  "area": "Obras",
+  "gestor": "",
+  "aniversario": "12-14",
+  "admissao": "2026-12-01",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Analista de O&M",
+  "alerta": "",
+  "desdeVersao": 8
+ },
+ {
   "id": "pes-vend-25",
   "nome": "Maique Eduardo Parolim",
   "area": "Comercial / Vendas — Time ELITE",
@@ -2077,8 +2278,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-43",
@@ -2118,6 +2320,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-clt-46",
+  "nome": "Matheus Gonçalves Barbosa",
+  "area": "Administrativo",
+  "gestor": "",
+  "aniversario": "05-23",
+  "admissao": "2026-11-30",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Analista de Desenvolvimento de Sistemas",
+  "alerta": "",
+  "desdeVersao": 8
+ },
+ {
   "id": "pes-clt-25",
   "nome": "Maxiel Andraski",
   "area": "Logística e motoristas",
@@ -2138,8 +2353,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-26",
@@ -2202,6 +2418,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n15",
+  "nome": "Otavio Augusto de Assis",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário). Não é o Otavio Ruan da Cunha.",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-vend-55",
   "nome": "Otavio Ruan da Cunha",
   "area": "Comercial / Vendas",
@@ -2212,6 +2441,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "",
   "alerta": ""
+ },
+ {
+  "id": "pes-clt-48",
+  "nome": "Paloma Lorena Zimerer Uchoa",
+  "area": "Pós-venda",
+  "gestor": "",
+  "aniversario": "07-09",
+  "admissao": "2026-12-03",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Assistente de Customer Success",
+  "alerta": "",
+  "desdeVersao": 8
  },
  {
   "id": "pes-clt-29",
@@ -2270,8 +2512,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-26",
@@ -2330,8 +2573,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-32",
@@ -2342,8 +2586,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-33",
@@ -2354,8 +2599,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-35",
@@ -2391,7 +2637,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time PERFORMANCE de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-37",
@@ -2442,6 +2689,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n03",
+  "nome": "Vanuza Proença",
+  "area": "Comercial / Vendas — Time GERAÇÃO",
+  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultora — Diamante",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-clt-38",
   "nome": "Vilena Mathias",
   "area": "Pet",
@@ -2454,6 +2714,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "alerta": ""
  },
  {
+  "id": "pes-pj-n05",
+  "nome": "Vinicius Texeira",
+  "area": "Comercial / Vendas — Time GERAÇÃO",
+  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "aniversario": "",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "Consultor — Diamante",
+  "alerta": "Falta a data de nascimento (sem aniversário no calendário). Na escalação aparece só como “Vinicius”.",
+  "desdeVersao": 9
+ },
+ {
   "id": "pes-vend-34",
   "nome": "Viviane de Souza Antonio",
   "area": "Comercial / Vendas — Time GERAÇÃO",
@@ -2463,7 +2736,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "Não consta na escalação do Time GERAÇÃO de 09/12/2026. Confirme se continua na empresa.",
+  "desdeVersao": 9
  },
  {
   "id": "pes-vend-35",
@@ -2474,8 +2748,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 9
  },
  {
   "id": "pes-clt-39",
