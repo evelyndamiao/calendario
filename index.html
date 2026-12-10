@@ -799,6 +799,9 @@ textarea.input { resize: vertical; min-height: 80px; }
   #printProps .slide-pg:last-child { page-break-after: auto; break-after: auto; }
 }
 
+.pes-cfg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .pes-cfg-3 { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -828,6 +831,7 @@ textarea.input { resize: vertical; min-height: 80px; }
         <button class="btn btn-icone btn-tema" id="btnTema" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"><span class="ico-sol"><span data-icon="moon"></span></span><span class="ico-lua"><span data-icon="sun"></span></span></button>
         <button class="btn btn-icone" id="btnMenu" aria-haspopup="true" aria-expanded="false" title="Mais opções"><span data-icon="more"></span></button>
         <div class="menu" id="menuMais" hidden>
+          <button data-acao="tema" id="menuTema"><span data-icon="moon"></span><span id="menuTemaRot">Tema escuro</span></button>
           <button data-acao="exportar-ics"><span data-icon="download"></span>Exportar para Google Agenda (.ics)</button>
           <button data-acao="backup"><span data-icon="save"></span>Baixar backup (.json)</button>
           <label class="menu-arquivo"><span data-icon="upload"></span>Restaurar backup (.json)<input type="file" id="inputBackup" accept="application/json,.json" hidden></label>
@@ -873,7 +877,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 12;
+window.CONECTA_SEED_VERSION = 13;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -1536,7 +1540,7 @@ window.CONECTA_SEED = [
   }
 ];
 
-/* Pessoas — planilha "Controle de Vendedores — Time DREAM": aba PJ (vendedores, 17/11/2026) e aba CLT (18/11/2026); admissões de Carlos Eduardo Mota e Zenita Haveroth Rocha informadas pelo RH em 18/11/2026; planilha ANIVERSÁRIOS (25/11/2026): Leonardo, Marcos e Gilmar; planilha ANIVERSÁRIOS (07/12/2026): Jaqueline, Matheus, Maicon Willian e Paloma; escalação dos times GERAÇÃO, HUNTERS, PERFORMANCE e SINERGIA (09/12/2026); escalação dos times DREAM e ELITE (09/12/2026).
+/* Pessoas — planilha "Controle de Vendedores — Time DREAM": aba PJ (vendedores, 17/11/2026) e aba CLT (18/11/2026); admissões de Carlos Eduardo Mota e Zenita Haveroth Rocha informadas pelo RH em 18/11/2026; planilha ANIVERSÁRIOS (25/11/2026): Leonardo, Marcos e Gilmar; planilha ANIVERSÁRIOS (07/12/2026): Jaqueline, Matheus, Maicon Willian e Paloma; escalação dos times GERAÇÃO, HUNTERS, PERFORMANCE e SINERGIA (09/12/2026); escalação dos times DREAM e ELITE (09/12/2026); atualização do time CLT (10/12/2026): saem Henrique Xavier Klappoth e Herique Anderson Caetano da Cunha, entra Claiton Cardoso Domingos.
    Por privacidade, só dia e mês do nascimento são guardados. */
 window.CONECTA_COLABORADORES_SEED = [
  {
@@ -1729,6 +1733,19 @@ window.CONECTA_COLABORADORES_SEED = [
   "cargo": "Coordenador do Time HUNTERS",
   "alerta": "",
   "desdeVersao": 9
+ },
+ {
+  "id": "pes-clt-42",
+  "nome": "Claiton Cardoso Domingos",
+  "area": "Logística e motoristas",
+  "gestor": "",
+  "aniversario": "09-27",
+  "admissao": "2026-12-08",
+  "ativo": true,
+  "vinculo": "CLT",
+  "cargo": "Motorista",
+  "alerta": "",
+  "desdeVersao": 13
  },
  {
   "id": "pes-vend-45",
@@ -2125,30 +2142,6 @@ window.CONECTA_COLABORADORES_SEED = [
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
   "desdeVersao": 9
- },
- {
-  "id": "pes-clt-13",
-  "nome": "Henrique Xavier Klappoth",
-  "area": "Administrativo",
-  "gestor": "",
-  "aniversario": "12-25",
-  "admissao": "2026-07-17",
-  "ativo": true,
-  "vinculo": "CLT",
-  "cargo": "Analista de Desenvolvimento de Sistemas",
-  "alerta": ""
- },
- {
-  "id": "pes-clt-14",
-  "nome": "Herique Anderson Caetano da Cunha",
-  "area": "Logística e motoristas",
-  "gestor": "",
-  "aniversario": "01-11",
-  "admissao": "2026-06-22",
-  "ativo": true,
-  "vinculo": "CLT",
-  "cargo": "Auxiliar de Logística",
-  "alerta": ""
  },
  {
   "id": "pes-vend-06",
@@ -3027,6 +3020,16 @@ window.CONECTA_COLABORADORES_SEED = [
 
 /* Pessoas retiradas do cadastro (aplicado também a quem já usava o painel). */
 window.CONECTA_COLABORADORES_REMOVIDOS = [
+ {
+  "nome": "Henrique Xavier Klappoth",
+  "desdeVersao": 13,
+  "motivo": "Saiu do time CLT — informado em 10/12/2026"
+ },
+ {
+  "nome": "Herique Anderson Caetano da Cunha",
+  "desdeVersao": 13,
+  "motivo": "Saiu do time CLT — informado em 10/12/2026"
+ },
  {
   "nome": "Alice da Conceição Cazumba",
   "desdeVersao": 10,
@@ -4821,12 +4824,12 @@ window.CONECTA_PROPOSTAS = [
     { t: "Ativo", w: 7, v: function (c) { return c.ativo ? "Sim" : "Não"; } },
     { t: "Alerta", w: 60, v: function (c) { return c.alerta || ""; } }
   ];
-  function exportarCSV(lista) {
+  function exportarCSV(lista, nome) {
     var linhas = [COLS_EXPORT.map(function (k) { return k.t; }).join(";")];
     (lista || colabOrdenados()).forEach(function (c) {
       linhas.push(COLS_EXPORT.map(function (k) { return String(k.v(c)).replace(/[;\r\n]+/g, ", "); }).join(";"));
     });
-    baixar("catarinnas-conecta-pessoas.csv", "﻿" + linhas.join("\r\n"), "text/csv;charset=utf-8");
+    baixar(nome || "catarinnas-conecta-pessoas.csv", "﻿" + linhas.join("\r\n"), "text/csv;charset=utf-8");
   }
 
   // ---- gerador mínimo de .xlsx (ZIP sem compressão + SpreadsheetML) ----
@@ -4914,17 +4917,22 @@ window.CONECTA_PROPOSTAS = [
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
   }
   function abrirExportarPessoas() {
-    var todos = colabOrdenados(), fv = ui.pesVinc || "", q = ui.pesBusca || "";
-    var filtrados = filtrarColab(todos, q, fv);
-    var temFiltro = !!(fv || norm(q).trim());
-    var rotFiltro = (fv === "CLT" ? "só CLT" : fv === "PJ" ? "só PJ" : fv === "nd" ? "sem vínculo" : "todos os vínculos") + (norm(q).trim() ? " · busca “" + esc(q) + "”" : "");
+    var todos = colabOrdenados(), q = ui.pesBusca || "", temBusca = !!norm(q).trim();
+    var cont = function (v) { return todos.filter(function (c) { return v === "todos" || c.vinculo === v; }).length; };
+    var vIni = ui.pesVinc === "CLT" || ui.pesVinc === "PJ" ? ui.pesVinc : "todos";
+    var opt = function (v, rot, sub) {
+      return '<label class="pes-check"><input type="radio" name="expVinc" value="' + v + '"' + (v === vIni ? " checked" : "") + "><span><b>" + rot + " (" + cont(v) + ")</b><small>" + sub + "</small></span></label>";
+    };
     var html = '<div class="modal-cab" style="--faixa:' + CAT.pessoas.cor + '"><div class="faixa"></div><h2 id="modalTitulo">Exportar pessoas</h2>' +
       '<button class="btn btn-icone btn-texto modal-fechar" data-fechar aria-label="Fechar">' + ic("x") + "</button></div>" +
       '<div class="modal-corpo"><div class="form">' +
-      '<div class="full"><div class="form-rot">Quem exportar</div><div class="pes-cfg">' +
-      '<label class="pes-check"><input type="radio" name="expQuem" value="todos"' + (temFiltro ? "" : " checked") + '><span><b>Todas as pessoas (' + todos.length + ")</b><small>Cadastro completo, em ordem alfabética.</small></span></label>" +
-      (temFiltro ? '<label class="pes-check"><input type="radio" name="expQuem" value="filtro" checked><span><b>Só o filtro atual (' + filtrados.length + ")</b><small>" + rotFiltro + "</small></span></label>" : "") +
-      "</div></div>" +
+      '<div class="full"><div class="form-rot">Quem exportar</div><div class="pes-cfg pes-cfg-3">' +
+      opt("todos", "Todos", "CLT e PJ, em ordem alfabética.") +
+      opt("CLT", "Só CLT", "Colaboradores registrados.") +
+      opt("PJ", "Só PJ", "Prestadores de serviço (vendedores).") +
+      "</div>" +
+      (temBusca ? '<label class="pes-check" style="margin-top:8px"><input type="checkbox" id="expBusca"><span><b>Aplicar também a busca atual</b><small>Só quem aparece na busca “' + esc(q) + "”.</small></span></label>" : "") +
+      "</div>" +
       '<div class="full"><div class="form-rot">Formato</div><div class="pes-cfg">' +
       '<label class="pes-check"><input type="radio" name="expFmt" value="xlsx" checked><span><b>Excel (.xlsx)</b><small>Abre formatado no Excel e no Google Planilhas, com filtro e cabeçalho fixo.</small></span></label>' +
       '<label class="pes-check"><input type="radio" name="expFmt" value="csv"><span><b>CSV</b><small>Texto separado por ponto e vírgula, para importar em outros sistemas.</small></span></label>' +
@@ -4934,15 +4942,16 @@ window.CONECTA_PROPOSTAS = [
       '<div class="modal-rodape"><button class="btn" data-fechar>Cancelar</button><button class="btn btn-primario" id="btnExpPes">' + ic("download") + " Exportar</button></div>";
     abrirModal(html);
     $("#btnExpPes").onclick = function () {
-      var quem = (document.querySelector('input[name="expQuem"]:checked') || {}).value || "todos";
+      var vinc = (document.querySelector('input[name="expVinc"]:checked') || {}).value || "todos";
       var fmt = (document.querySelector('input[name="expFmt"]:checked') || {}).value || "xlsx";
-      var lista = quem === "filtro" ? filtrados : todos;
-      if (!lista.length) { toast("Não há pessoas para exportar com esse filtro.", "erro"); return; }
-      var sufixo = quem === "filtro" ? "-filtro" : "";
-      if (fmt === "csv") exportarCSV(lista);
-      else baixarBlob("catarinnas-conecta-pessoas" + sufixo + ".xlsx", gerarXLSX(lista, "Pessoas"));
+      var busca = !!($("#expBusca") && $("#expBusca").checked);
+      var lista = filtrarColab(todos, busca ? q : "", vinc === "todos" ? "" : vinc);
+      if (!lista.length) { toast("Não há pessoas para exportar com essa escolha.", "erro"); return; }
+      var sufixo = (vinc === "todos" ? "" : "-" + vinc.toLowerCase()) + (busca ? "-busca" : "");
+      if (fmt === "csv") exportarCSV(lista, "catarinnas-conecta-pessoas" + sufixo + ".csv");
+      else baixarBlob("catarinnas-conecta-pessoas" + sufixo + ".xlsx", gerarXLSX(lista, vinc === "todos" ? "Pessoas" : "Pessoas " + vinc));
       fecharModal();
-      toast(lista.length + " pessoa(s) exportada(s) em " + (fmt === "csv" ? "CSV" : "Excel") + ".", "ok");
+      toast(lista.length + " pessoa(s) exportada(s) em " + (fmt === "csv" ? "CSV" : "Excel") + (vinc === "todos" ? "" : " — só " + vinc) + ".", "ok");
     };
   }
 
@@ -5485,6 +5494,7 @@ window.CONECTA_PROPOSTAS = [
       case "novo-colab": abrirFormColab(null); break;
       case "importar-colab": abrirImportacao(); break;
       case "exportar-colab": abrirExportarPessoas(); break;
+      case "tema": break;
       case "prop-apresentar": abrirApresentacao(0); break;
       case "prop-pdf": imprimirPropostas(); break;
       case "prop-xlsx": baixarBlob("propostas-endomarketing-" + ANO_BASE + ".xlsx", gerarXLSX(PROPOSTAS, "Propostas " + ANO_BASE, COLS_PROP)); toast("Planilha das propostas gerada.", "ok"); break;
@@ -5614,11 +5624,13 @@ window.CONECTA_PROPOSTAS = [
     else document.documentElement.removeAttribute("data-tema");
     var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t === "escuro" ? "#1d1921" : "#e51786");
     var b = $("#btnTema"); if (b) { var r = t === "escuro" ? "Mudar para o tema claro" : "Mudar para o tema escuro"; b.title = r; b.setAttribute("aria-label", r); b.setAttribute("aria-pressed", String(t === "escuro")); }
+    var mr = document.getElementById("menuTemaRot"); if (mr) mr.textContent = t === "escuro" ? "Tema claro" : "Tema escuro";
     if (salvarPref) { try { localStorage.setItem(CHAVE_TEMA, t); } catch (e) {} }
   }
   aplicarTema(temaAtual(), false);
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("#btnTema"); if (!b) return;
+    var b = e.target.closest && e.target.closest("#btnTema, #menuTema"); if (!b) return;
+    if (b.id === "menuTema") { var mm = $("#menuMais"); if (mm) mm.hidden = true; }
     var novo = temaAtual() === "escuro" ? "claro" : "escuro";
     aplicarTema(novo, true);
     toast(novo === "escuro" ? "Tema escuro ativado." : "Tema claro ativado.", "ok");
