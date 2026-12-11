@@ -801,6 +801,29 @@ textarea.input { resize: vertical; min-height: 80px; }
 
 .pes-cfg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 720px) { .pes-cfg-3 { grid-template-columns: 1fr; } }
+/* detalhes das propostas */
+.prop-det { border: 1px dashed color-mix(in srgb, var(--eixo) 45%, var(--linha)); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+.prop-det summary { cursor: pointer; font-weight: 800; color: var(--eixo); display: flex; gap: 6px; align-items: center; list-style: none; }
+.prop-det summary::-webkit-details-marker { display: none; }
+.prop-det summary::after { content: "▾"; margin-left: auto; }
+.prop-det[open] summary::after { content: "▴"; }
+.prop-det summary .ico svg { width: 15px; height: 15px; }
+.prop-det h5 { margin: 12px 0 6px; font-size: 14px; font-family: var(--fonte-titulo); font-size: 18px; }
+.prop-det-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.prop-det-grade > div { background: color-mix(in srgb, var(--eixo) 6%, var(--card)); border-radius: 8px; padding: 8px 10px; }
+.prop-det-grade b { display: block; margin-bottom: 4px; }
+.prop-det-grade ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; }
+.sl-det h2 { font-size: 44px; margin-bottom: 20px; }
+.sl-det-grade { display: grid; gap: 16px; }
+.sl-det-1 { grid-template-columns: 1fr; } .sl-det-2 { grid-template-columns: 1.15fr 1fr; } .sl-det-3 { grid-template-columns: repeat(3, 1fr); } .sl-det-4 { grid-template-columns: 1fr 1fr; }
+.sl-det .sl-box { padding: 16px 20px; }
+.sl-det .sl-box ul { font-size: 17px; gap: 6px; }
+.sl-det-4 .sl-box ul { font-size: 15px; gap: 4px; }
+.sl-det-4 .sl-box { padding: 12px 18px; }
+.sl-partida h2 { font-size: 44px; margin-bottom: 18px; }
+.sl-partida .sl-box { padding: 18px 24px; }
+.sl-partida .sl-box ol { gap: 6px; font-size: 18px; }
+.sl-box li small { display: block; line-height: 1.25; font-size: 14px; }
 
 </style>
 </head>
@@ -3085,137 +3108,697 @@ window.CONECTA_EIXOS = {
   cuidado: { nome: "Cuidado e bem-estar", cor: "#0d9488" },
   pertencimento: { nome: "Pertencimento e celebração", cor: "#7c3aed" }
 };
+window.CONECTA_PROPOSTAS_VERSAO = 2;
 window.CONECTA_PROPOSTAS = [
-  {
-    id: "kickoff", titulo: "Kickoff 2027 — Energia para o ano", eixo: "rituais", prioritaria: true,
-    quando: "Semana de 11 a 15/01 · sugestão: quinta, 14/01", eventos: [{ data: "2027-01-14" }],
-    objetivo: "Começar o ano com a empresa inteira ouvindo a mesma mensagem: o que conquistamos em 2026, as metas de 2027 e o papel de cada área.",
-    comoFazer: ["Diretoria apresenta a retrospectiva de 2026 (instalações, kWp instalados, CO₂ evitado) e as metas de 2027", "Cada coordenador comercial apresenta em 2 minutos o objetivo do seu time", "Lançamento oficial da Copa Catarinna’s entre os times", "Foto oficial com todos e card de abertura do ano no WhatsApp"],
-    adaptacao: "A referência faz um kickoff de franquia. Aqui o centro são os números de energia solar e os 6 times comerciais.",
-    publico: ["Todos os colaboradores", "Liderança"], responsavel: "Endomarketing + Diretoria", esforco: "Médio", antecedencia: "30 dias"
-  },
-  {
-    id: "fechamento", titulo: "Fechamento do Mês", eixo: "rituais", prioritaria: true,
-    quando: "Último dia útil de cada mês, de janeiro a novembro", recorrente: true,
-    eventos: [{ data: "2027-01-29", rot: "jan" }, { data: "2027-02-26", rot: "fev" }, { data: "2027-03-31", rot: "mar" }, { data: "2027-04-30", rot: "abr" }, { data: "2027-05-31", rot: "mai" }, { data: "2027-06-30", rot: "jun" }, { data: "2027-07-30", rot: "jul" }, { data: "2027-08-31", rot: "ago" }, { data: "2027-09-30", rot: "set" }, { data: "2027-10-29", rot: "out" }, { data: "2027-11-30", rot: "nov" }],
-    objetivo: "Criar um ritual fixo de reconhecimento: todo mês as pessoas sabem quanto a empresa vendeu e instalou, e quem se destacou.",
-    comoFazer: ["Encontro curto (até 30 min) com os números do mês: vendas, kWp vendidos e instalações concluídas", "Reconhecer o time do mês e destaques individuais de vendas, obras e pós-venda", "Card de destaques no WhatsApp interno no mesmo dia", "Atualizar o placar da Copa Catarinna’s"],
-    adaptacao: "Mantém o ritmo mensal da referência, mas reconhece também obras e pós-venda, não só o comercial. Dezembro fica com a celebração anual.",
-    publico: ["Todos os colaboradores", "Liderança", "Comercial / Vendas"], responsavel: "Endomarketing + Diretoria + Coordenadores", esforco: "Baixo", antecedencia: "7 dias"
-  },
-  {
-    id: "copa", titulo: "Copa Catarinna’s entre Times", eixo: "rituais", prioritaria: true,
-    quando: "Abertura no Kickoff (14/01) · placar a cada trimestre · final na celebração de dezembro",
-    eventos: [{ data: "2027-01-14", titulo: "Copa Catarinna’s — abertura" }, { data: "2027-03-31", titulo: "Copa Catarinna’s — placar do 1º trimestre" }, { data: "2027-06-30", titulo: "Copa Catarinna’s — placar do 2º trimestre" }, { data: "2027-09-30", titulo: "Copa Catarinna’s — placar do 3º trimestre" }],
-    objetivo: "Aproveitar os times que já existem (DREAM, ELITE, GERAÇÃO, HUNTERS, PERFORMANCE e SINERGIA) para uma competição saudável durante o ano todo.",
-    comoFazer: ["Regulamento simples, validado com a diretoria e os coordenadores antes do lançamento", "Pontuação por vendas e também por qualidade (ex.: projetos sem retrabalho, documentação em dia)", "Placar atualizado em todo Fechamento do Mês", "Premiação do time campeão na celebração anual"],
-    adaptacao: "Na referência é a “Copa das Marcas”, ainda a validar. Aqui os times já têm coordenador definido, então dá para começar em janeiro.",
-    publico: ["Comercial / Vendas", "Liderança"], responsavel: "Endomarketing + Comercial + Diretoria", esforco: "Médio", antecedencia: "30 dias"
-  },
-  {
-    id: "janeiro-branco", titulo: "Janeiro Branco: papo rápido sobre saúde mental", eixo: "cuidado", prioritaria: false,
-    quando: "Semana de 18 a 22/01", eventos: [{ data: "2027-01-20" }], ligadaA: "Janeiro Branco",
-    objetivo: "Abrir o ano falando de equilíbrio emocional e de como lidar com a pressão por resultado.",
-    comoFazer: ["Conversa de 15 a 20 minutos conduzida por psicólogo(a)", "Pílula visual no WhatsApp com dicas práticas", "Divulgar os canais de apoio disponíveis"],
-    adaptacao: "A referência encaixa a conversa num ritual diário da franquia; aqui vira um encontro curto e independente.",
-    publico: ["Todos os colaboradores"], responsavel: "Endomarketing + RH", esforco: "Baixo", antecedencia: "15 dias"
-  },
-  {
-    id: "carnaval", titulo: "Carnaval de Metas", eixo: "vendas", prioritaria: false,
-    quando: "01 a 05/02 (o Carnaval é 08 e 09/02)", eventos: [{ data: "2027-02-01", dataFim: "2027-02-05" }],
-    objetivo: "Dar ritmo à semana que antecede o Carnaval, que costuma ser mais lenta, com uma campanha curta e divertida.",
-    comoFazer: ["Meta da semana por time, com placar diário no WhatsApp", "Adereço ou abadá para o primeiro time a bater a meta", "Premiação simbólica na sexta, 05/02"],
-    adaptacao: "Mesmo formato da referência, sem os rituais próprios da franquia de origem.",
-    publico: ["Comercial / Vendas"], responsavel: "Endomarketing + Comercial", esforco: "Baixo", antecedencia: "15 dias"
-  },
-  {
-    id: "consumidor", titulo: "Semana do Consumidor", eixo: "vendas", prioritaria: false,
-    quando: "10 a 15/03 (Dia do Consumidor: segunda, 15/03)", eventos: [{ data: "2027-03-10", dataFim: "2027-03-15" }],
-    objetivo: "Reforçar o cuidado com o cliente em todas as etapas, do primeiro contato ao pós-venda.",
-    comoFazer: ["Compartilhar depoimentos reais de clientes (com autorização)", "Pílulas diárias no WhatsApp: como cada área impacta a experiência do cliente", "Reconhecer pós-venda e equipes de instalação elogiadas por clientes"],
-    adaptacao: "Na referência o foco é o franqueado; aqui é o cliente que investe em energia solar. Começa depois do feriado de Joinville (09/03).",
-    publico: ["Todos os colaboradores", "Comercial / Vendas", "Pós-venda"], responsavel: "Endomarketing + Comercial + Pós-venda", esforco: "Baixo", antecedencia: "15 dias"
-  },
-  {
-    id: "trabalhador", titulo: "Dia do Trabalhador antecipado", eixo: "pertencimento", prioritaria: false,
-    quando: "Sexta, 30/04 (em 2027 o feriado de 01/05 cai num sábado)", eventos: [{ data: "2027-04-30" }], ligadaA: "Dia do Trabalhador",
-    objetivo: "Homenagear as equipes num dia útil, já que em 2027 o feriado cai no sábado.",
-    comoFazer: ["Café da manhã ou lanche especial", "Homenagem às equipes de campo (instaladores, eletricistas e motoristas)", "Card de agradecimento no WhatsApp"],
-    adaptacao: "A referência também antecipa a data. Aqui o destaque vai para quem trabalha nas obras.",
-    publico: ["Todos os colaboradores", "Técnicos e eletricistas", "Logística e motoristas"], responsavel: "Endomarketing + RH", esforco: "Baixo", antecedencia: "15 dias"
-  },
-  {
-    id: "arraia", titulo: "Arraiá Catarinna’s", eixo: "pertencimento", prioritaria: false,
-    quando: "Sexta, 25/06 (São João: 24/06)", eventos: [{ data: "2027-06-25" }], ligadaA: "Festa Junina",
-    objetivo: "Integrar escritório e equipes de campo num momento leve, com famílias se a empresa quiser.",
-    comoFazer: ["Comidas típicas, decoração e brincadeiras", "Concurso de traje típico entre os times", "Pode ser o momento de anunciar o placar do 1º semestre da Copa"],
-    adaptacao: "A referência junta o Arraiá a um fórum de cultura da franquia; aqui fica só a integração.",
-    publico: ["Todos os colaboradores", "Famílias"], responsavel: "Endomarketing + RH", esforco: "Médio", antecedencia: "30 dias"
-  },
-  {
-    id: "agasalho", titulo: "Campanha do Agasalho", eixo: "pertencimento", prioritaria: false,
-    quando: "01 a 23/07", eventos: [{ data: "2027-07-01", dataFim: "2027-07-23" }],
-    objetivo: "Ação solidária de inverno que envolve todo mundo com pouco custo.",
-    comoFazer: ["Caixas de coleta identificadas na sede", "Placar de doações por time (pode valer pontos extras na Copa, se aprovado)", "Entrega a uma instituição de Joinville, com registro em foto"],
-    adaptacao: "Mesmo formato da referência; a instituição beneficiada é escolha da Catarinna’s.",
-    publico: ["Todos os colaboradores"], responsavel: "Endomarketing + RH", esforco: "Baixo", antecedencia: "15 dias"
-  },
-  {
-    id: "setembro-amarelo", titulo: "Setembro Amarelo: roda de conversa", eixo: "cuidado", prioritaria: false,
-    quando: "Quinta, 09/09", eventos: [{ data: "2027-09-09" }], ligadaA: "Setembro Amarelo",
-    objetivo: "Falar de saúde mental com responsabilidade, conduzido por quem é da área.",
-    comoFazer: ["Roda de conversa com psicólogo(a) habilitado(a)", "Divulgar canais de apoio, como o CVV (ligação gratuita para o 188)", "Material informativo curto no WhatsApp"],
-    adaptacao: "Igual à referência, que também pede um profissional habilitado para conduzir.",
-    publico: ["Todos os colaboradores"], responsavel: "Endomarketing + RH", esforco: "Baixo", antecedencia: "30 dias"
-  },
-  {
-    id: "pre-verao", titulo: "Campanha pré-verão + Dia do Cliente", eixo: "vendas", prioritaria: false,
-    quando: "13 a 17/09 (Dia do Cliente: quarta, 15/09)", eventos: [{ data: "2027-09-13", dataFim: "2027-09-17" }],
-    objetivo: "Engajar o comercial na época em que o cliente começa a pensar na conta de luz do verão.",
-    comoFazer: ["Meta especial da semana, com placar por time", "Agradecimento aos clientes no Dia do Cliente, com o pós-venda", "Troca entre os times: argumentos de venda que estão funcionando"],
-    adaptacao: "A referência repete a campanha do consumidor. Aqui ganha o gancho da sazonalidade da energia solar.",
-    publico: ["Comercial / Vendas", "Pós-venda"], responsavel: "Endomarketing + Comercial", esforco: "Médio", antecedencia: "30 dias"
-  },
-  {
-    id: "semana-vendedor", titulo: "Semana do Vendedor", eixo: "vendas", prioritaria: true,
-    quando: "27/09 a 01/10 (Dia do Vendedor: sexta, 01/10)", eventos: [{ data: "2027-09-27", dataFim: "2027-10-01" }], ligadaA: "Dia do Vendedor",
-    objetivo: "Valorizar a maior parte do time da Catarinna’s: os vendedores dos 6 times.",
-    comoFazer: ["Café especial ou brinde na sexta, 01/10", "Vídeo curto com os destaques de cada time", "Mensagem de cada coordenador para o seu time"],
-    adaptacao: "Na referência é uma homenagem pontual. Com um time comercial grande, vale a semana inteira.",
-    publico: ["Comercial / Vendas"], responsavel: "Endomarketing + Comercial + Coordenadores", esforco: "Médio", antecedencia: "30 dias"
-  },
-  {
-    id: "clima", titulo: "Pesquisa de Clima e eNPS", eixo: "cuidado", prioritaria: true,
-    quando: "08 a 19/11", eventos: [{ data: "2027-11-08", dataFim: "2027-11-19" }],
-    objetivo: "Medir como as pessoas se sentem trabalhando na Catarinna’s e usar o resultado para planejar 2028.",
-    comoFazer: ["Questionário anônimo e curto", "Pergunta de eNPS: de 0 a 10, quanto você recomendaria a Catarinna’s como lugar para trabalhar?", "Divulgar a participação por área enquanto a pesquisa está aberta", "Devolutiva dos resultados para todos ainda em dezembro"],
-    adaptacao: "Mesma proposta da referência. Feita antes da confraternização, a devolutiva pode entrar no encerramento do ano.",
-    publico: ["Todos os colaboradores", "RH", "Liderança"], responsavel: "Endomarketing + RH + Diretoria", esforco: "Médio", antecedencia: "30 dias"
-  },
-  {
-    id: "black-friday", titulo: "Sprint Black Friday", eixo: "vendas", prioritaria: false,
-    quando: "22 a 29/11 (Black Friday: sexta, 26/11)", eventos: [{ data: "2027-11-22", dataFim: "2027-11-29" }],
-    objetivo: "Apoiar o pico comercial do fim de ano com energia e acompanhamento diário.",
-    comoFazer: ["Placar diário por time no WhatsApp", "Dia temático de roupa preta na sexta", "Lanche de apoio ao comercial nos dias de maior movimento"],
-    adaptacao: "Mesmo espírito da referência, aplicado aos 6 times comerciais.",
-    publico: ["Comercial / Vendas"], responsavel: "Endomarketing + Comercial", esforco: "Baixo", antecedencia: "15 dias"
-  },
-  {
-    id: "kits", titulo: "Kits de fim de ano", eixo: "pertencimento", prioritaria: false,
-    quando: "06 a 10/12 · orçamento e fornecedor definidos até outubro", eventos: [{ data: "2027-12-06", dataFim: "2027-12-10" }],
-    objetivo: "Agradecer o ano de cada pessoa com algo concreto, entregue em mãos.",
-    comoFazer: ["Kit com carta assinada pela diretoria", "Entrega presencial, inclusive para as equipes de campo", "Definir orçamento, quantidade (CLT e PJ?) e fornecedor com antecedência"],
-    adaptacao: "Igual à referência. Na Catarinna’s é preciso decidir se os PJs também recebem.",
-    publico: ["Todos os colaboradores"], responsavel: "Endomarketing + RH + Diretoria", esforco: "Alto", antecedencia: "30 dias"
-  },
-  {
-    id: "celebracao", titulo: "Celebração anual e premiação", eixo: "rituais", prioritaria: true,
-    quando: "Dezembro · data a definir (sugestão provisória: quarta, 15/12)", eventos: [{ data: "2027-12-15", titulo: "Celebração anual e premiação 2027 (data a confirmar)" }],
-    objetivo: "Fechar o ano reconhecendo resultados: time campeão da Copa, destaques do ano e tempo de casa.",
-    comoFazer: ["Premiação do time campeão da Copa Catarinna’s", "Reconhecimento por tempo de casa (a aba Pessoas já mostra quem completa 5, 10 anos…)", "Retrospectiva de 2027 em vídeo curto", "Devolutiva da Pesquisa de Clima"],
-    adaptacao: "É a confraternização que vocês já fazem, agora com a premiação como ponto alto.",
-    publico: ["Todos os colaboradores", "Famílias"], responsavel: "Endomarketing + Diretoria + RH", esforco: "Alto", antecedencia: "30 dias"
-  }
+ {
+  "id": "kickoff",
+  "titulo": "Kickoff 2027 — Energia para o ano",
+  "eixo": "rituais",
+  "prioritaria": true,
+  "quando": "Semana de 11 a 15/01 · sugestão: quinta, 14/01",
+  "eventos": [
+   {
+    "data": "2027-01-14"
+   }
+  ],
+  "objetivo": "Começar o ano com a empresa inteira ouvindo a mesma mensagem: o que conquistamos em 2026, as metas de 2027 e o papel de cada área.",
+  "comoFazer": [
+   "Diretoria apresenta a retrospectiva de 2026 (instalações, kWp instalados, CO₂ evitado) e as metas de 2027",
+   "Cada coordenador comercial apresenta em 2 minutos o objetivo do seu time",
+   "Apresentação das regras dos Destaques do Mês do time interno e da Campanha de Vendas do Mês",
+   "Foto oficial com todos e card de abertura do ano no WhatsApp"
+  ],
+  "adaptacao": "Centrado nos números de energia solar da Catarinna’s, nos 6 times comerciais e, agora, também nas metas do time interno.",
+  "publico": [
+   "Todos os colaboradores",
+   "Liderança"
+  ],
+  "responsavel": "Endomarketing + Diretoria",
+  "esforco": "Médio",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "destaques-internos",
+  "titulo": "Destaques do Mês — Time Interno",
+  "eixo": "rituais",
+  "prioritaria": true,
+  "quando": "Todo mês, até o 5º dia útil, com o resultado do mês anterior (fev. a dez.)",
+  "recorrente": true,
+  "eventos": [
+   {
+    "data": "2027-02-05",
+    "titulo": "Destaques do Mês — Time Interno (resultado de janeiro)"
+   },
+   {
+    "data": "2027-03-05",
+    "titulo": "Destaques do Mês — Time Interno (resultado de fevereiro)"
+   },
+   {
+    "data": "2027-04-07",
+    "titulo": "Destaques do Mês — Time Interno (resultado de março)"
+   },
+   {
+    "data": "2027-05-07",
+    "titulo": "Destaques do Mês — Time Interno (resultado de abril)"
+   },
+   {
+    "data": "2027-06-07",
+    "titulo": "Destaques do Mês — Time Interno (resultado de maio)"
+   },
+   {
+    "data": "2027-07-07",
+    "titulo": "Destaques do Mês — Time Interno (resultado de junho)"
+   },
+   {
+    "data": "2027-08-06",
+    "titulo": "Destaques do Mês — Time Interno (resultado de julho)"
+   },
+   {
+    "data": "2027-09-08",
+    "titulo": "Destaques do Mês — Time Interno (resultado de agosto)"
+   },
+   {
+    "data": "2027-10-07",
+    "titulo": "Destaques do Mês — Time Interno (resultado de setembro)"
+   },
+   {
+    "data": "2027-11-08",
+    "titulo": "Destaques do Mês — Time Interno (resultado de outubro)"
+   },
+   {
+    "data": "2027-12-07",
+    "titulo": "Destaques do Mês — Time Interno (resultado de novembro)"
+   }
+  ],
+  "objetivo": "O comercial já tem fechamento mensal com premiação. A proposta leva o reconhecimento mensal também para o time interno, com uma métrica clara para cada área: pós-venda, logística e administrativo.",
+  "comoFazer": [
+   "Pós-venda: NPS do atendimento; o atendente mais bem avaliado é o destaque do time",
+   "Logística: meta de entregas e de satisfação com o prazo; meta batida = premiação para o time",
+   "Administrativo (Financeiro, TI e Contábil): prêmio assiduidade no Flash e destaque do mês",
+   "Destaques divulgados no WhatsApp interno e no mural, com foto"
+  ],
+  "adaptacao": "Complementa o fechamento que o comercial já faz, para que o time interno também tenha metas visíveis e reconhecimento todo mês.",
+  "publico": [
+   "Pós-venda",
+   "Logística e motoristas",
+   "Financeiro",
+   "Administrativo",
+   "Liderança"
+  ],
+  "responsavel": "Endomarketing + RH + gestores de cada área",
+  "esforco": "Médio",
+  "antecedencia": "7 dias",
+  "detalhes": [
+   {
+    "titulo": "Como cada time será reconhecido",
+    "secoes": [
+     {
+      "t": "Pós-venda · NPS do atendimento",
+      "itens": [
+       "Depois de cada atendimento, o cliente recebe uma pergunta curta pelo WhatsApp: “De 0 a 10, como você avalia o atendimento que recebeu?” + campo para comentário",
+       "Nota do mês de cada atendente = NPS das avaliações dele (% de notas 9–10 menos % de notas 0–6)",
+       "Para concorrer, mínimo de avaliações no mês (sugestão: 10), para ser justo com quem atende menos",
+       "Destaque do time: atendente com a melhor nota"
+      ]
+     },
+     {
+      "t": "Logística · entregas e prazo",
+      "itens": [
+       "Meta mensal de entregas, definida com a coordenação",
+       "Satisfação do cliente com o prazo de entrega (pergunta rápida após a entrega, mesma escala de 0 a 10)",
+       "Batendo as duas metas, o time ganha a premiação: voucher de almoço em restaurante próximo ou valor extra no Flash"
+      ]
+     },
+     {
+      "t": "Administrativo · assiduidade",
+      "itens": [
+       "Financeiro, TI e Contábil",
+       "Sem faltas, atrasos, declarações ou atestados no mês = prêmio assiduidade no cartão Flash",
+       "Quem conquistar recebe o destaque do mês"
+      ]
+     },
+     {
+      "t": "Antes de lançar",
+      "itens": [
+       "Definir valores dos prêmios e o orçamento mensal",
+       "Definir quem mede cada indicador e de onde vêm os dados (ponto, controle de entregas, pesquisa)",
+       "Validar com RH e contabilidade a forma de pagamento pelo Flash e o critério de atestados e declarações, que por lei são ausências justificadas"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "campanha-mensal",
+  "titulo": "Campanha de Vendas do Mês",
+  "eixo": "vendas",
+  "prioritaria": true,
+  "quando": "Lançamento no 1º dia útil de cada mês · resultado no fechamento comercial que já existe",
+  "eventos": [
+   {
+    "data": "2027-01-04",
+    "titulo": "Campanha de Vendas do Mês — lançamento de janeiro"
+   },
+   {
+    "data": "2027-02-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de fevereiro"
+   },
+   {
+    "data": "2027-03-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de março"
+   },
+   {
+    "data": "2027-04-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de abril"
+   },
+   {
+    "data": "2027-05-03",
+    "titulo": "Campanha de Vendas do Mês — lançamento de maio"
+   },
+   {
+    "data": "2027-06-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de junho"
+   },
+   {
+    "data": "2027-07-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de julho"
+   },
+   {
+    "data": "2027-08-02",
+    "titulo": "Campanha de Vendas do Mês — lançamento de agosto"
+   },
+   {
+    "data": "2027-09-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de setembro"
+   },
+   {
+    "data": "2027-10-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de outubro"
+   },
+   {
+    "data": "2027-11-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de novembro"
+   },
+   {
+    "data": "2027-12-01",
+    "titulo": "Campanha de Vendas do Mês — lançamento de dezembro"
+   }
+  ],
+  "objetivo": "Manter o formato das campanhas de novembro e dezembro, que funcionaram bem, mas em ciclo mensal em vez de semanal: menos correria, mais tempo para o time se engajar.",
+  "comoFazer": [
+   "Um tema por mês, com meta, regras e premiação divulgadas no 1º dia útil",
+   "Placar acompanhado ao longo do mês no WhatsApp interno",
+   "Resultado e premiação no fechamento comercial que já acontece",
+   "Não substitui a corrida de vendas: é um reforço temático, ligado à data do mês"
+  ],
+  "adaptacao": "No lugar de uma competição nova entre os times, aproveita a corrida de vendas que já existe e o formato das campanhas de novembro e dezembro.",
+  "publico": [
+   "Comercial / Vendas",
+   "Liderança"
+  ],
+  "responsavel": "Endomarketing + Comercial",
+  "esforco": "Médio",
+  "antecedencia": "15 dias",
+  "recorrente": true,
+  "detalhes": [
+   {
+    "titulo": "Sugestão de temas por mês",
+    "secoes": [
+     {
+      "t": "1º semestre",
+      "itens": [
+       "Janeiro: Energia para 2027 (lançada no Kickoff)",
+       "Fevereiro: Carnaval",
+       "Março: Semana do Consumidor",
+       "Abril: Páscoa",
+       "Maio: Dia das Mães",
+       "Junho: Arraiá / São João"
+      ]
+     },
+     {
+      "t": "2º semestre",
+      "itens": [
+       "Julho: Férias e inverno",
+       "Agosto: Dia dos Pais",
+       "Setembro: Pré-verão (conta de luz do verão)",
+       "Outubro: Mês do Vendedor",
+       "Novembro: Black Friday",
+       "Dezembro: Fechamento do ano"
+      ]
+     },
+     {
+      "t": "Para definir",
+      "itens": [
+       "Formato da premiação de cada mês e orçamento",
+       "Se a meta é individual, por time ou as duas",
+       "Quem atualiza o placar e com que frequência"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "janeiro-branco",
+  "titulo": "Janeiro Branco: momento de reflexão sobre saúde mental",
+  "eixo": "cuidado",
+  "prioritaria": false,
+  "quando": "Semana de 18 a 22/01",
+  "eventos": [
+   {
+    "data": "2027-01-20"
+   }
+  ],
+  "ligadaA": "Janeiro Branco",
+  "objetivo": "Um momento de reflexão sobre como cuidar da saúde mental mesmo lidando com a pressão do dia a dia e mantendo o ritmo para atingir as metas.",
+  "comoFazer": [
+   "Encontro de 20 a 30 minutos, de preferência conduzido por psicólogo(a)",
+   "Temas: pressão por resultado, pausas, sono, limites e como pedir ajuda",
+   "Espaço para as pessoas falarem, sem expor ninguém",
+   "Pílula no WhatsApp com 3 práticas simples para o dia a dia"
+  ],
+  "adaptacao": "Ligado à realidade de metas da Catarinna’s, tanto para o comercial quanto para o time interno.",
+  "publico": [
+   "Todos os colaboradores"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Baixo",
+  "antecedencia": "15 dias"
+ },
+ {
+  "id": "carnaval",
+  "titulo": "Carnaval da Catarinna’s",
+  "eixo": "pertencimento",
+  "prioritaria": false,
+  "quando": "Semana de 01 a 05/02 (o Carnaval é 08 e 09/02) · café e concurso na sexta, 05/02",
+  "eventos": [
+   {
+    "data": "2027-02-01",
+    "dataFim": "2027-02-05",
+    "titulo": "Carnaval da Catarinna’s — empresa decorada"
+   },
+   {
+    "data": "2027-02-05",
+    "titulo": "Carnaval da Catarinna’s — café da manhã e concurso de fantasia"
+   }
+  ],
+  "objetivo": "Criar um clima de festa na semana do Carnaval e integrar escritório e equipes de campo.",
+  "comoFazer": [
+   "Ornamentar a empresa com adereços de carnaval desde segunda, 01/02",
+   "Café da manhã especial na semana do Carnaval (sugestão: sexta, 05/02)",
+   "Concurso de fantasia: a melhor fantasia leva um prêmio (votação pelos colegas)",
+   "Fotos e votação divulgadas no WhatsApp interno"
+  ],
+  "adaptacao": "Uma celebração para todos, não só para o comercial.",
+  "publico": [
+   "Todos os colaboradores"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Médio",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "consumidor",
+  "titulo": "Semana do Consumidor",
+  "eixo": "vendas",
+  "prioritaria": false,
+  "quando": "10 a 15/03 (Dia do Consumidor: segunda, 15/03)",
+  "eventos": [
+   {
+    "data": "2027-03-10",
+    "dataFim": "2027-03-15"
+   }
+  ],
+  "objetivo": "Reforçar o cuidado com o cliente em todas as etapas, do primeiro contato ao pós-venda.",
+  "comoFazer": [
+   "Compartilhar depoimentos reais de clientes (com autorização)",
+   "Pílulas diárias no WhatsApp: como cada área impacta a experiência do cliente",
+   "Reconhecer pós-venda e equipes de instalação elogiadas por clientes"
+  ],
+  "adaptacao": "O foco é o cliente que investe em energia solar com a Catarinna’s. Começa depois do feriado de Joinville (09/03).",
+  "publico": [
+   "Todos os colaboradores",
+   "Comercial / Vendas",
+   "Pós-venda"
+  ],
+  "responsavel": "Endomarketing + Comercial + Pós-venda",
+  "esforco": "Baixo",
+  "antecedencia": "15 dias"
+ },
+ {
+  "id": "trabalhador",
+  "titulo": "Dia do Trabalhador antecipado",
+  "eixo": "pertencimento",
+  "prioritaria": false,
+  "quando": "Sexta, 30/04 (em 2027 o feriado de 01/05 cai num sábado)",
+  "eventos": [
+   {
+    "data": "2027-04-30"
+   }
+  ],
+  "ligadaA": "Dia do Trabalhador",
+  "objetivo": "Homenagear as equipes num dia útil, já que em 2027 o feriado cai no sábado.",
+  "comoFazer": [
+   "Café da manhã ou lanche especial",
+   "Homenagem às equipes de campo (instaladores, eletricistas e motoristas)",
+   "Card de agradecimento no WhatsApp"
+  ],
+  "adaptacao": "A referência também antecipa a data. Aqui o destaque vai para quem trabalha nas obras.",
+  "publico": [
+   "Todos os colaboradores",
+   "Técnicos e eletricistas",
+   "Logística e motoristas"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Baixo",
+  "antecedencia": "15 dias"
+ },
+ {
+  "id": "arraia",
+  "titulo": "Arraiá Catarinna’s",
+  "eixo": "pertencimento",
+  "prioritaria": false,
+  "quando": "Sexta, 25/06 (São João: 24/06)",
+  "eventos": [
+   {
+    "data": "2027-06-25"
+   }
+  ],
+  "ligadaA": "Festa Junina",
+  "objetivo": "Integrar escritório e equipes de campo num momento leve, com famílias se a empresa quiser.",
+  "comoFazer": [
+   "Comidas típicas, decoração e brincadeiras",
+   "Concurso de traje típico entre os times",
+   "Reconhecer os destaques do 1º semestre (comercial e time interno)"
+  ],
+  "adaptacao": "Foco na integração entre escritório e equipes de campo.",
+  "publico": [
+   "Todos os colaboradores",
+   "Famílias"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Médio",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "agasalho",
+  "titulo": "Campanha do Agasalho",
+  "eixo": "pertencimento",
+  "prioritaria": false,
+  "quando": "01 a 23/07",
+  "eventos": [
+   {
+    "data": "2027-07-01",
+    "dataFim": "2027-07-23"
+   }
+  ],
+  "objetivo": "Ação solidária de inverno que envolve todo mundo com pouco custo.",
+  "comoFazer": [
+   "Caixas de coleta identificadas na sede",
+   "Placar de doações por área",
+   "Entrega a uma instituição de Joinville, com registro em foto"
+  ],
+  "adaptacao": "Mesmo formato da referência; a instituição beneficiada é escolha da Catarinna’s.",
+  "publico": [
+   "Todos os colaboradores"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Baixo",
+  "antecedencia": "15 dias"
+ },
+ {
+  "id": "setembro-amarelo",
+  "titulo": "Setembro Amarelo: roda de conversa",
+  "eixo": "cuidado",
+  "prioritaria": false,
+  "quando": "Quinta, 09/09",
+  "eventos": [
+   {
+    "data": "2027-09-09"
+   }
+  ],
+  "ligadaA": "Setembro Amarelo",
+  "objetivo": "Falar de saúde mental com responsabilidade, conduzido por quem é da área.",
+  "comoFazer": [
+   "Roda de conversa com psicólogo(a) habilitado(a)",
+   "Divulgar canais de apoio, como o CVV (ligação gratuita para o 188)",
+   "Material informativo curto no WhatsApp"
+  ],
+  "adaptacao": "Igual à referência, que também pede um profissional habilitado para conduzir.",
+  "publico": [
+   "Todos os colaboradores"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Baixo",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "pre-verao",
+  "titulo": "Campanha pré-verão + Dia do Cliente",
+  "eixo": "vendas",
+  "prioritaria": false,
+  "quando": "13 a 17/09 (Dia do Cliente: quarta, 15/09)",
+  "eventos": [
+   {
+    "data": "2027-09-13",
+    "dataFim": "2027-09-17"
+   }
+  ],
+  "objetivo": "Engajar o comercial na época em que o cliente começa a pensar na conta de luz do verão.",
+  "comoFazer": [
+   "Meta especial da semana, com placar por time",
+   "Agradecimento aos clientes no Dia do Cliente, com o pós-venda",
+   "Troca entre os times: argumentos de venda que estão funcionando"
+  ],
+  "adaptacao": "A referência repete a campanha do consumidor. Aqui ganha o gancho da sazonalidade da energia solar.",
+  "publico": [
+   "Comercial / Vendas",
+   "Pós-venda"
+  ],
+  "responsavel": "Endomarketing + Comercial",
+  "esforco": "Médio",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "semana-vendedor",
+  "titulo": "Semana do Vendedor",
+  "eixo": "vendas",
+  "prioritaria": true,
+  "quando": "27/09 a 01/10 (Dia do Vendedor: sexta, 01/10)",
+  "eventos": [
+   {
+    "data": "2027-09-27",
+    "dataFim": "2027-10-01"
+   }
+  ],
+  "ligadaA": "Dia do Vendedor",
+  "objetivo": "Valorizar a maior parte do time da Catarinna’s: os vendedores dos 6 times.",
+  "comoFazer": [
+   "Café especial ou brinde na sexta, 01/10",
+   "Vídeo curto com os destaques de cada time",
+   "Mensagem de cada coordenador para o seu time"
+  ],
+  "adaptacao": "Na referência é uma homenagem pontual. Com um time comercial grande, vale a semana inteira.",
+  "publico": [
+   "Comercial / Vendas"
+  ],
+  "responsavel": "Endomarketing + Comercial + Coordenadores",
+  "esforco": "Médio",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "clima",
+  "titulo": "Pesquisa de Clima e eNPS",
+  "eixo": "cuidado",
+  "prioritaria": true,
+  "quando": "08 a 19/11",
+  "eventos": [
+   {
+    "data": "2027-11-08",
+    "dataFim": "2027-11-19"
+   }
+  ],
+  "objetivo": "Hoje a Catarinna’s não mede o clima. A pesquisa mostra, com dados, como as pessoas se sentem trabalhando aqui e o que mais precisa melhorar, para planejar 2028 com base nisso.",
+  "comoFazer": [
+   "Questionário anônimo, de 5 a 8 minutos, pelo celular (Google Forms ou ferramenta de RH)",
+   "Inclui a pergunta do eNPS: de 0 a 10, quanto você recomendaria a Catarinna’s como lugar para trabalhar?",
+   "Acompanhar a participação por área enquanto a pesquisa está aberta",
+   "Devolutiva para todos em dezembro, com 2 ou 3 ações escolhidas a partir do resultado"
+  ],
+  "adaptacao": "Primeira edição: começa simples e vira a base para comparar a evolução nos próximos anos.",
+  "publico": [
+   "Todos os colaboradores",
+   "RH",
+   "Liderança"
+  ],
+  "responsavel": "Endomarketing + RH + Diretoria",
+  "esforco": "Médio",
+  "antecedencia": "30 dias",
+  "detalhes": [
+   {
+    "titulo": "O que é a pesquisa de clima e o eNPS",
+    "secoes": [
+     {
+      "t": "Pesquisa de clima",
+      "itens": [
+       "Questionário anônimo, feito uma vez por ano",
+       "Mede como as pessoas percebem liderança, comunicação, reconhecimento, condições de trabalho e vontade de continuar na empresa",
+       "Transforma impressões em números que dá para acompanhar ano a ano",
+       "Mostra que a opinião de cada pessoa importa"
+      ]
+     },
+     {
+      "t": "eNPS (Employee Net Promoter Score)",
+      "itens": [
+       "Uma pergunta: “De 0 a 10, quanto você recomendaria a Catarinna’s como um bom lugar para trabalhar?”",
+       "9 e 10 = promotores · 7 e 8 = neutros · 0 a 6 = detratores",
+       "eNPS = % de promotores − % de detratores (vai de −100 a +100)",
+       "Exemplo: 50 respostas, 25 promotores (50%) e 10 detratores (20%) → eNPS = +30"
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Perguntas sugeridas",
+    "secoes": [
+     {
+      "t": "Escala de 1 (discordo totalmente) a 5 (concordo totalmente)",
+      "itens": [
+       "Tenho clareza do que se espera do meu trabalho",
+       "Recebo da minha liderança o retorno de que preciso",
+       "Sinto que meu trabalho é reconhecido",
+       "As informações importantes chegam até mim a tempo",
+       "Tenho as ferramentas, os equipamentos e a segurança para trabalhar bem",
+       "Existe colaboração entre as áreas (comercial, engenharia, obras, pós-venda, administrativo)",
+       "Consigo equilibrar trabalho e vida pessoal",
+       "Vejo oportunidades de crescer na Catarinna’s"
+      ]
+     },
+     {
+      "t": "Fechamento",
+      "itens": [
+       "eNPS: de 0 a 10, quanto você recomendaria a Catarinna’s como lugar para trabalhar?",
+       "Pergunta aberta: o que a Catarinna’s deveria começar, parar ou continuar fazendo?",
+       "Perfil mínimo, sem nome: área e tempo de casa por faixa"
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Como seria aplicada",
+    "secoes": [
+     {
+      "t": "Cronograma",
+      "itens": [
+       "Outubro: validar as perguntas com diretoria e RH",
+       "01 a 05/11: comunicação (por que, como é anônima, prazo)",
+       "08 a 19/11: pesquisa aberta",
+       "22/11 a 03/12: análise dos resultados",
+       "Dezembro: devolutiva para todos e plano de ação"
+      ]
+     },
+     {
+      "t": "Anonimato e participação",
+      "itens": [
+       "Formulário sem coletar nome ou e-mail",
+       "Resultados só por grupos com pelo menos 5 respostas",
+       "Meta sugerida: 70% de participação",
+       "QR code e celular para as equipes de campo responderem"
+      ]
+     },
+     {
+      "t": "Do resultado à ação",
+      "itens": [
+       "Escolher 2 ou 3 pontos de melhoria",
+       "Divulgar o que será feito e até quando",
+       "Repetir em 2028 para comparar"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "black-friday",
+  "titulo": "Sprint Black Friday",
+  "eixo": "vendas",
+  "prioritaria": false,
+  "quando": "22 a 29/11 (Black Friday: sexta, 26/11)",
+  "eventos": [
+   {
+    "data": "2027-11-22",
+    "dataFim": "2027-11-29"
+   }
+  ],
+  "objetivo": "Apoiar o pico comercial do fim de ano com energia e acompanhamento diário.",
+  "comoFazer": [
+   "Placar diário por time no WhatsApp",
+   "Dia temático de roupa preta na sexta",
+   "Lanche de apoio ao comercial nos dias de maior movimento"
+  ],
+  "adaptacao": "Mesmo espírito da referência, aplicado aos 6 times comerciais.",
+  "publico": [
+   "Comercial / Vendas"
+  ],
+  "responsavel": "Endomarketing + Comercial",
+  "esforco": "Baixo",
+  "antecedencia": "15 dias"
+ },
+ {
+  "id": "kits",
+  "titulo": "Kits de fim de ano",
+  "eixo": "pertencimento",
+  "prioritaria": false,
+  "quando": "06 a 10/12 · orçamento e fornecedor definidos até outubro",
+  "eventos": [
+   {
+    "data": "2027-12-06",
+    "dataFim": "2027-12-10"
+   }
+  ],
+  "objetivo": "Agradecer o ano de cada pessoa com algo concreto, entregue em mãos.",
+  "comoFazer": [
+   "Kit com carta assinada pela diretoria",
+   "Entrega presencial, inclusive para as equipes de campo",
+   "Definir orçamento, quantidade (CLT e PJ?) e fornecedor com antecedência"
+  ],
+  "adaptacao": "Igual à referência. Na Catarinna’s é preciso decidir se os PJs também recebem.",
+  "publico": [
+   "Todos os colaboradores"
+  ],
+  "responsavel": "Endomarketing + RH + Diretoria",
+  "esforco": "Alto",
+  "antecedencia": "30 dias"
+ },
+ {
+  "id": "celebracao",
+  "titulo": "Celebração anual e premiação",
+  "eixo": "rituais",
+  "prioritaria": true,
+  "quando": "Dezembro · data a definir (sugestão provisória: quarta, 15/12)",
+  "eventos": [
+   {
+    "data": "2027-12-15",
+    "titulo": "Celebração anual e premiação 2027 (data a confirmar)"
+   }
+  ],
+  "objetivo": "Fechar o ano reconhecendo resultados: destaques do comercial e do time interno, e tempo de casa.",
+  "comoFazer": [
+   "Destaques do ano: comercial (corrida de vendas) e time interno (pós-venda, logística e administrativo)",
+   "Reconhecimento por tempo de casa (a aba Pessoas já mostra quem completa 5, 10 anos…)",
+   "Retrospectiva de 2027 em vídeo curto",
+   "Devolutiva da Pesquisa de Clima"
+  ],
+  "adaptacao": "É a confraternização que vocês já fazem, agora com a premiação como ponto alto.",
+  "publico": [
+   "Todos os colaboradores",
+   "Famílias"
+  ],
+  "responsavel": "Endomarketing + Diretoria + RH",
+  "esforco": "Alto",
+  "antecedencia": "30 dias"
+ }
 ];
 
 </script>
@@ -5173,6 +5756,23 @@ window.CONECTA_PROPOSTAS = [
     salvar();
     return antes - estado.eventos.length;
   }
+  function sincronizarPropostas() {
+    var ver = window.CONECTA_PROPOSTAS_VERSAO || 1;
+    if ((estado.propostasVersao || 1) >= ver) return;
+    var validos = {};
+    PROPOSTAS.forEach(function (p) { propIds(p).forEach(function (id, i) { validos[id] = { p: p, e: p.eventos[i] }; }); });
+    estado.eventos = estado.eventos.filter(function (ev) {
+      if (!ev.propostaId) return true;
+      var v = validos[ev.id];
+      if (!v || v.p.id !== ev.propostaId) return false;
+      ev.titulo = propTituloEvento(v.p, v.e); ev.data = v.e.data; ev.dataFim = v.e.dataFim || "";
+      ev.contexto = v.p.objetivo; ev.sugestao = v.p.comoFazer.join("; ") + ". " + v.p.adaptacao; ev.publico = v.p.publico.slice();
+      return true;
+    });
+    Object.keys(estado.propostas || {}).forEach(function (id) { if (!propPorId(id)) delete estado.propostas[id]; });
+    estado.propostasVersao = ver;
+    salvar();
+  }
   function propContagem() {
     var c = { aprovada: 0, ajustar: 0, recusada: 0, pendente: 0, noCal: 0, eventosCal: 0 };
     PROPOSTAS.forEach(function (p) {
@@ -5186,6 +5786,15 @@ window.CONECTA_PROPOSTAS = [
     return '<span class="prop-eixo" style="--eixo:' + e.cor + '"><i></i>' + esc(e.nome) + "</span>";
   }
 
+  function detalhesHTML(p) {
+    if (!p.detalhes || !p.detalhes.length) return "";
+    return '<details class="prop-det"><summary>' + ic("info") + " " + esc(p.detalhes.map(function (d) { return d.titulo; }).join(" · ")) + "</summary>" +
+      p.detalhes.map(function (d) {
+        return "<h5>" + esc(d.titulo) + '</h5><div class="prop-det-grade">' + d.secoes.map(function (s) {
+          return "<div><b>" + esc(s.t) + "</b><ul>" + s.itens.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+        }).join("") + "</div>";
+      }).join("") + "</details>";
+  }
   function cardProposta(p) {
     var st = propEstado(p.id), eixo = EIXOS[p.eixo] || {}, noCal = propNoCal(p), tot = p.eventos.length;
     var rod;
@@ -5206,7 +5815,7 @@ window.CONECTA_PROPOSTAS = [
       (p.prioritaria ? '<span class="prop-prio">' + ic("star") + " Prioritária</span>" : "") + "</div>" +
       '<p class="prop-obj">' + esc(p.objetivo) + "</p>" +
       '<h4>Como fazer</h4><ul class="prop-lista">' + p.comoFazer.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      '<p class="prop-adapt"><b>Adaptação para a Catarinna’s:</b> ' + esc(p.adaptacao) + "</p>" +
+      '<p class="prop-adapt"><b>Adaptação para a Catarinna’s:</b> ' + esc(p.adaptacao) + "</p>" + detalhesHTML(p) +
       '<dl class="prop-meta"><div><dt>Público</dt><dd>' + esc(p.publico.join(", ")) + "</dd></div>" +
       "<div><dt>Responsável</dt><dd>" + esc(p.responsavel) + "</dd></div>" +
       "<div><dt>Esforço</dt><dd>" + esc(p.esforco) + "</dd></div>" +
@@ -5265,7 +5874,8 @@ window.CONECTA_PROPOSTAS = [
       '<section class="card"><p class="pes-nada">Nenhuma proposta com esses filtros.</p></section>';
 
     html += '<section class="card prop-fora"><h2 class="card-titulo">' + ic("info") + "O que ficou de fora e por quê</h2><ul>" +
-      "<li><b>Rituais próprios da franquia de origem</b> (gritos e sinos de venda, fóruns e plataforma de cultura deles): fazem sentido na cultura de lá. Se a Catarinna’s quiser rituais assim, o ideal é criar os próprios.</li>" +
+      "<li><b>Rituais que pertencem à cultura de outras empresas</b> (gritos de guerra, sinos de venda, fóruns de cultura): se a Catarinna’s quiser rituais assim, o ideal é criar os próprios.</li>" +
+      "<li><b>Competição nova entre os times comerciais:</b> o comercial já tem a corrida de vendas com premiação; no lugar dela entra a Campanha de Vendas do Mês.</li>" +
       "<li><b>Datas que já estão no nosso calendário</b> (Dia da Mulher, Mães, Pais, Outubro Rosa, Novembro Azul, Dia do RH…): seguem como estão, com as sugestões de ação que já têm.</li>" +
       "<li><b>Homenagens a profissões que não temos ou com datas a conferir</b> (Jurídico, Financeiro, Marketing): a referência tinha datas inconsistentes; só entram depois de confirmadas.</li>" +
       "</ul></section>";
@@ -5275,13 +5885,14 @@ window.CONECTA_PROPOSTAS = [
   /* ----- Slides (modo apresentação e PDF) ----- */
   function slidesPropostas() {
     var nPrio = PROPOSTAS.filter(function (p) { return p.prioritaria; });
-    var tot = PROPOSTAS.length + 4, s = [];
+    var nDet = PROPOSTAS.reduce(function (a, p) { return a + (p.detalhes ? p.detalhes.length : 0); }, 0);
+    var tot = PROPOSTAS.length + nDet + 4, s = [];
     function rod(i) { return '<div class="sl-rod"><span>Catarinna’s Conecta · Propostas de Endomarketing ' + ANO_BASE + "</span><span>" + i + " / " + tot + "</span></div>"; }
     s.push('<section class="slide sl-capa"><div class="sl-capa-txt"><span class="sl-kicker">Endomarketing · Catarinna’s Energia Solar</span>' +
       "<h1>Propostas de Endomarketing " + ANO_BASE + "</h1><p>" + PROPOSTAS.length + " ações para engajar, reconhecer e cuidar de quem faz a Catarinna’s acontecer.</p>" +
       '<span class="sl-data">' + MESES[new Date().getMonth()] + " de " + new Date().getFullYear() + "</span></div>" +
       '<img class="sl-sol" src="data:image/png;base64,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" alt=""><div class="sl-faixa"></div></section>');
-    s.push('<section class="slide"><span class="sl-kicker">Ponto de partida</span><h2>De 39 ideias para ' + PROPOSTAS.length + " propostas que combinam com a gente</h2>" +
+    s.push('<section class="slide sl-partida"><span class="sl-kicker">Ponto de partida</span><h2>De 39 ideias para ' + PROPOSTAS.length + " propostas que combinam com a gente</h2>" +
       '<div class="sl-cols"><div><p class="sl-lead">Analisamos um calendário de endomarketing de referência, com 39 ações em 5 temas, e ficamos com o que se encaixa na rotina da Catarinna’s: energia solar, 6 times comerciais, equipes de obra e pós-venda.</p>' +
       '<div class="sl-eixos">' + Object.keys(EIXOS).map(function (k) {
         var n = PROPOSTAS.filter(function (p) { return p.eixo === k; }).length;
@@ -5303,12 +5914,21 @@ window.CONECTA_PROPOSTAS = [
         '<div class="sl-cols"><div><h3>Objetivo</h3><p>' + esc(p.objetivo) + "</p><h3>Adaptação para a Catarinna’s</h3><p>" + esc(p.adaptacao) + "</p></div>" +
         '<div class="sl-box"><h3>Como fazer</h3><ul>' + p.comoFazer.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div>" +
         '<div class="sl-meta"><span><b>Público</b>' + esc(p.publico.join(", ")) + "</span><span><b>Responsável</b>" + esc(p.responsavel) + "</span><span><b>Esforço</b>" + esc(p.esforco) + "</span></div>" +
-        rod(i + 4) + "</section>");
+        rod(s.length + 1) + "</section>");
+      (p.detalhes || []).forEach(function (dt) {
+        var n = dt.secoes.length;
+        s.push('<section class="slide sl-prop sl-det" style="--eixo:' + e.cor + '"><div class="sl-barra"></div>' +
+          '<span class="sl-kicker">' + propNum(p) + " · " + esc(p.titulo) + "</span><h2>" + esc(dt.titulo) + "</h2>" +
+          '<div class="sl-det-grade sl-det-' + n + '">' + dt.secoes.map(function (sc) {
+            return '<div class="sl-box"><h3>' + esc(sc.t) + "</h3><ul>" + sc.itens.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+          }).join("") + "</div>" + rod(s.length + 1) + "</section>");
+      });
     });
     s.push('<section class="slide"><span class="sl-kicker">Próximos passos</span><h2>O que precisamos decidir</h2><ol class="sl-passos">' +
       "<li><b>Validar as " + nPrio.length + " prioritárias</b> com a diretoria e os coordenadores.</li>" +
-      "<li><b>Regulamento da Copa Catarinna’s</b> pronto antes do Kickoff de 14/01.</li>" +
-      "<li><b>Responsáveis e orçamento</b>, principalmente para kits de fim de ano e celebração anual.</li>" +
+      "<li><b>Métricas e prêmios do time interno</b> (NPS do pós-venda, meta de entregas, assiduidade) definidos antes do Kickoff de 14/01.</li>" +
+      "<li><b>Modelo da Pesquisa de Clima</b> aprovado, para aplicar pela primeira vez em novembro.</li>" +
+      "<li><b>Responsáveis e orçamento</b>: prêmios mensais, Carnaval, kits de fim de ano e celebração anual.</li>" +
       "<li><b>Calendário:</b> cada proposta aprovada entra com um clique no Catarinna’s Conecta, com lembretes de 30, 15, 7 e 1 dia.</li>" +
       "</ol>" + rod(tot) + "</section>");
     return s;
@@ -5644,6 +6264,7 @@ window.CONECTA_PROPOSTAS = [
   } catch (e) {}
 
   if (sincronizarPessoas()) salvar();
+  sincronizarPropostas();
   preencherIcones(document);
   verificarReloadPersistencia();
   render();
