@@ -825,6 +825,118 @@ textarea.input { resize: vertical; min-height: 80px; }
 .sl-partida .sl-box ol { gap: 6px; font-size: 18px; }
 .sl-box li small { display: block; line-height: 1.25; font-size: 14px; }
 
+/* ===================== Organograma ===================== */
+.pes-modo { margin: 4px 0 14px; }
+.pes-modo button { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; padding: 8px 14px; }
+.pes-modo button .ico svg { width: 16px; height: 16px; }
+.pes-seg button.ativo, .pes-modo button.ativo { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+.org-barra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 6px; }
+.org-rolagem { overflow-x: auto; padding: 8px 2px 10px; }
+.org { min-width: 1180px; --linha-org: color-mix(in srgb, var(--texto) 22%, transparent); }
+.org-nota { margin: 8px 0 0; font-size: 13px; color: var(--texto-2); display: flex; gap: 6px; align-items: flex-start; }
+.org-nota .ico svg { width: 15px; height: 15px; }
+
+/* árvore */
+.org-filhos { display: grid; position: relative; padding-top: 48px; align-items: start; }
+.org-filhos::before { content: ""; position: absolute; top: 0; left: 50%; height: 24px; border-left: 2px solid var(--linha-org); }
+.org-filho { position: relative; padding: 0 9px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; }
+.org-filho::before { content: ""; position: absolute; top: -24px; left: 0; right: 0; border-top: 2px solid var(--linha-org); }
+.org-filho:first-child::before { left: 50%; border-top-left-radius: 10px; border-left: 2px solid var(--linha-org); height: 12px; }
+.org-filho:last-child::before { right: 50%; border-top-right-radius: 10px; border-right: 2px solid var(--linha-org); height: 12px; }
+.org-filho:only-child::before { display: none; }
+.org-filho::after { content: ""; position: absolute; top: -24px; left: 50%; height: 24px; border-left: 2px solid var(--linha-org); }
+.org-filho:first-child::after, .org-filho:last-child::after { top: -12px; height: 12px; }
+.org-filho:only-child::after { top: -48px; height: 48px; }
+.org-dirs { grid-template-columns: 3fr 2fr; }
+.org-ceo > .org-filhos { grid-template-columns: 2fr 1fr; }
+.org-ceo-operacoes-adm > .org-filhos { grid-template-columns: 1fr 1fr; }
+
+/* raiz e CEOs */
+.org-raiz { display: flex; justify-content: center; }
+.org-raiz-card { display: flex; gap: 12px; align-items: center; padding: 12px 26px 12px 14px; border-radius: 999px; color: #fff;
+  background: linear-gradient(110deg, #e51786, #b80f69); box-shadow: 0 10px 24px -10px rgba(229,23,134,.6); }
+.org-raiz-card img { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 4px; object-fit: contain; }
+.org-raiz-card b { display: block; font-family: var(--fonte-titulo); font-size: 26px; line-height: 1; }
+.org-raiz-card small { font-weight: 700; opacity: .85; }
+.org-ceo-card { align-self: center; display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--linha); border-radius: 18px;
+  padding: 12px 22px 12px 12px; box-shadow: 0 8px 22px -12px rgba(42,34,48,.35); }
+.org-ceo-card small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rosa); }
+.org-ceo-card b { display: block; font-family: var(--fonte-titulo); font-size: 26px; line-height: 1.05; }
+.org-ceo-card span { font-size: 13px; color: var(--texto-2); font-weight: 600; }
+
+/* avatares */
+.org-av { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; letter-spacing: .3px;
+  color: color-mix(in srgb, var(--cor, #e51786) 80%, #000); background: color-mix(in srgb, var(--cor, #e51786) 16%, var(--card)); }
+.org-av-l { width: 42px; height: 42px; font-size: 14px; color: #fff; background: var(--cor); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor) 22%, transparent); }
+.org-av-ceo { --cor: #e51786; width: 58px; height: 58px; font-size: 19px; color: #2a2230; background: linear-gradient(135deg, #ffcf00, #ffe680); box-shadow: 0 0 0 4px #fde7f2; }
+
+/* ramos */
+.org-ramo-cab { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--cor); color: #fff; }
+.org-ramo-cab b { font-family: var(--fonte-titulo); font-size: 21px; line-height: 1; }
+.org-ramo-cab em { font-style: normal; font-weight: 800; font-size: 12.5px; background: rgba(255,255,255,.25); border-radius: 999px; padding: 2px 9px; }
+.org-gestao { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.org-gestao > small { font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--texto-3); }
+.org-caixas { display: grid; gap: 12px; align-content: start; }
+.org-ramo-comercial .org-caixas { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+/* caixas de área */
+.org-caixa { background: var(--card); border: 1px solid var(--linha); border-radius: 14px; padding: 10px 12px 12px; box-shadow: 0 4px 14px -10px rgba(42,34,48,.4); position: relative; overflow: hidden; break-inside: avoid; }
+.org-caixa::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--cor); }
+.org-caixa-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 2px 0 8px; }
+.org-caixa-cab b { font-family: var(--fonte-titulo); font-size: 18px; line-height: 1.1; }
+.org-caixa-cab em { flex: none; font-style: normal; font-weight: 800; font-size: 12px; color: color-mix(in srgb, var(--cor) 85%, #000); background: color-mix(in srgb, var(--cor) 13%, var(--card)); border-radius: 999px; padding: 2px 9px; }
+.org-lids { display: grid; gap: 6px; }
+.org-lid { display: flex; gap: 10px; align-items: center; text-align: left; border: 0; background: color-mix(in srgb, var(--cor) 7%, var(--card)); border-radius: 12px; padding: 6px 10px 6px 6px; font: inherit; color: var(--texto); cursor: pointer; width: 100%; }
+.org-gestao .org-lid { width: auto; background: var(--card); border: 1px solid var(--linha); box-shadow: 0 4px 14px -10px rgba(42,34,48,.4); --cor: #e51786; }
+.org-lid:hover { background: color-mix(in srgb, var(--cor) 14%, var(--card)); }
+.org-lid-txt { min-width: 0; }
+.org-lid-txt b { display: block; font-size: 14px; line-height: 1.2; }
+.org-lid-txt small { display: block; font-size: 11.5px; color: var(--texto-2); line-height: 1.25; }
+.org-semlider { margin: 0; font-size: 12px; color: var(--texto-3); font-style: italic; }
+.org-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 8px; margin-top: 8px; }
+.org-chip { display: flex; align-items: center; gap: 7px; border: 0; background: none; padding: 3px 4px; border-radius: 999px; font: inherit; font-size: 13px; color: var(--texto); cursor: pointer; text-align: left; min-width: 0; }
+.org-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.org-chip:hover { background: color-mix(in srgb, var(--cor) 9%, var(--card)); }
+.org-pilha { display: flex; align-items: center; margin-top: 8px; padding-left: 6px; }
+.org-pilha .org-av { margin-left: -6px; box-shadow: 0 0 0 2px var(--card); }
+.org-pilha .org-av-mais { background: var(--fundo); color: var(--texto-2); }
+.org-pilha small { margin-left: 8px; font-size: 12.5px; font-weight: 700; color: var(--texto-2); }
+
+/* PDF */
+#printOrg { display: none; }
+.org-print-cab { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #e51786; margin-bottom: 18px; padding-bottom: 8px; }
+.org-print-cab b { font-family: var(--fonte-titulo); font-size: 30px; color: #2a2230; }
+.org-print-cab span { color: #6b6170; font-weight: 700; }
+#printOrg .org { min-width: 0; }
+#printOrg .org-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#printOrg .org-so-ceo .org-dirs { grid-template-columns: 1fr; }
+#printOrg .org-so-ceo .org-filho.org-ceo::after { display: none; }
+#printOrg .org-so-ceo > .org-dirs { padding-top: 0; }
+#printOrg .org-so-ceo > .org-dirs::before { display: none; }
+#printOrg .org-so-ceo .org-ramo-comercial .org-caixas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#printOrg .org-so-ceo .org-ramo-operacoes .org-caixas, #printOrg .org-so-ceo .org-ramo-adm .org-caixas { grid-template-columns: 1fr 1fr; align-items: start; }
+#printOrg .org-so-ceo .org-ceo-comercial-eletropostos > .org-filhos { grid-template-columns: 3fr 1fr; }
+#printOrg .org-so-ceo .org-ceo-operacoes-adm > .org-filhos { grid-template-columns: 1fr 1fr; }
+@media print {
+  body.print-org > *:not(#printOrg) { display: none !important; }
+  body.print-org { background: #fff !important; margin: 0; }
+  body.print-org #printOrg { display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printOrg .org-pg { page-break-after: always; break-after: page; }
+  #printOrg .org-pg:last-child { page-break-after: auto; break-after: auto; }
+  #printOrg .org-caixa, #printOrg .org-ceo-card, #printOrg .org-gestao .org-lid { box-shadow: none; }
+}
+
+.org-caixa-cab b { font-size: 17px; }
+.org-chips { gap: 1px 8px; }
+.org-chip { padding: 2px 4px; }
+.org-chip .org-av { width: 24px; height: 24px; font-size: 10px; }
+.org-pilha { padding-left: 0; gap: 3px; }
+.org-pilha .org-av { margin-left: 0; width: 26px; height: 26px; font-size: 10px; box-shadow: none; }
+.org-pilha small { white-space: nowrap; }
+.org-pilha { flex-wrap: wrap; row-gap: 4px; }
+[data-tema="escuro"] .org-av:not(.org-av-l):not(.org-av-ceo) { color: color-mix(in srgb, var(--cor, #e51786) 55%, #fff); background: color-mix(in srgb, var(--cor, #e51786) 28%, var(--card)); }
+[data-tema="escuro"] .org-pilha .org-av-mais { color: var(--texto-2); background: var(--fundo); }
+
 </style>
 </head>
 <body>
@@ -900,7 +1012,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 13;
+window.CONECTA_SEED_VERSION = 14;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -930,6 +1042,12 @@ window.CONECTA_PUBLICOS = [
   "Pós-venda",
   "Suprimentos",
   "Obras",
+  "Eletropostos",
+  "Financiamentos",
+  "Contábil",
+  "Tecnologia e Desenvolvimento de Sistemas",
+  "Facilities",
+  "Diretoria",
   "Mulheres",
   "Homens",
   "Mães",
@@ -1577,7 +1695,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-vend-54",
@@ -1589,7 +1708,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "",
-  "alerta": ""
+  "alerta": "",
+  "lider": false
  },
  {
   "id": "pes-pj-n06",
@@ -1602,7 +1722,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultora",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-02",
@@ -1614,7 +1735,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Líder de Logística",
-  "alerta": ""
+  "alerta": "",
+  "lider": true,
+  "desdeVersao": 14
  },
  {
   "id": "pes-pj-n13",
@@ -1627,7 +1750,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-01",
@@ -1640,33 +1764,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
- },
- {
-  "id": "pes-vend-27",
-  "nome": "Ariel Souza Centenaro",
-  "area": "Comercial / Vendas — Time GERAÇÃO",
-  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
-  "aniversario": "01-21",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time GERAÇÃO de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-44",
-  "nome": "Arthur Kalebe de Paula Lima",
-  "area": "Comercial / Vendas — Time SINERGIA",
-  "gestor": "Jhonathan Machado Silveira",
-  "aniversario": "09-13",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time SINERGIA de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-03",
@@ -1678,20 +1777,9 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista de Engenharia",
-  "alerta": ""
- },
- {
-  "id": "pes-vend-18",
-  "nome": "Camila Lopes Rocha",
-  "area": "Comercial / Vendas — Time ELITE",
-  "gestor": "Gabriel Moreli Machado Oliveira",
-  "aniversario": "05-02",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time ELITE de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "alerta": "",
+  "lider": true,
+  "desdeVersao": 14
  },
  {
   "id": "pes-vend-36",
@@ -1704,20 +1792,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-19",
-  "nome": "Carlos Eduardo de Oliveira",
-  "area": "Comercial / Vendas — Time ELITE",
-  "gestor": "Gabriel Moreli Machado Oliveira",
-  "aniversario": "04-19",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time ELITE de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-40",
@@ -1730,7 +1806,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Auxiliar de Instalador de Sistemas Fotovoltaicos",
   "alerta": "",
-  "desdeVersao": 5
+  "desdeVersao": 5,
+  "lider": false
  },
  {
   "id": "pes-clt-04",
@@ -1742,7 +1819,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista Financeiro",
-  "alerta": ""
+  "alerta": "",
+  "lider": false
  },
  {
   "id": "pes-vend-20",
@@ -1755,20 +1833,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Coordenador do Time HUNTERS",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-42",
   "nome": "Claiton Cardoso Domingos",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "09-27",
   "admissao": "2026-12-08",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Motorista",
   "alerta": "",
-  "desdeVersao": 13
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-45",
@@ -1781,31 +1861,36 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-05",
   "nome": "Daniela Santos Estevão",
-  "area": "Financeiro",
+  "area": "Financiamentos",
   "gestor": "",
   "aniversario": "08-14",
   "admissao": "2025-06-17",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista Financeiro",
-  "alerta": ""
+  "alerta": "",
+  "lider": true,
+  "desdeVersao": 14
  },
  {
   "id": "pes-clt-06",
   "nome": "Danieli Morvan Fauth",
-  "area": "Financeiro",
-  "gestor": "",
+  "area": "Financiamentos",
+  "gestor": "Daniela Santos Estevão",
   "aniversario": "05-25",
   "admissao": "2026-11-16",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar Financeiro",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-02",
@@ -1818,7 +1903,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-vend-21",
@@ -1831,7 +1917,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-pj-n01",
@@ -1844,7 +1931,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário). Na escalação aparece como “Dieik Catarinnas”.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n19",
@@ -1857,7 +1945,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-vend-37",
@@ -1870,7 +1959,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Coordenador do Time PERFORMANCE",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-03",
@@ -1883,7 +1973,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-pj-n08",
@@ -1896,7 +1987,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-07",
@@ -1908,7 +2000,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Instalador de Sistemas Fotovoltaicos",
-  "alerta": ""
+  "alerta": "",
+  "lider": false
  },
  {
   "id": "pes-pj-n02",
@@ -1921,19 +2014,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-08",
   "nome": "Estefany Santana Soares",
   "area": "Pós-venda",
-  "gestor": "",
+  "gestor": "Thiago Gabriel de Negredo Mendonça",
   "aniversario": "12-04",
   "admissao": "2026-04-13",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Assistente de Customer Success",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-28",
@@ -1946,19 +2042,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultora",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-09",
   "nome": "Evelyn Christine Oliveira Damiao",
-  "area": "Administrativo",
+  "area": "RH",
   "gestor": "",
   "aniversario": "02-19",
   "admissao": "2026-11-03",
   "ativo": true,
   "vinculo": "CLT",
-  "cargo": "Analista de Treinamentos",
-  "alerta": ""
+  "cargo": "Analista de Treinamentos (Treinamento e Endomarketing)",
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-38",
@@ -1971,7 +2070,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-29",
@@ -1984,7 +2084,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor — Diamante",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-10",
@@ -1995,21 +2096,10 @@ window.CONECTA_COLABORADORES_SEED = [
   "admissao": "2026-10-16",
   "ativo": true,
   "vinculo": "CLT",
-  "cargo": "Vendedor(a) Interno(a)",
-  "alerta": ""
- },
- {
-  "id": "pes-vend-04",
-  "nome": "Filipe Oliveira Schiling",
-  "area": "Comercial / Vendas — Time DREAM",
-  "gestor": "Moises Henrique Wegener",
-  "aniversario": "03-17",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time DREAM de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "cargo": "SDR",
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-30",
@@ -2022,7 +2112,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-22",
@@ -2035,7 +2126,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Coordenador do Time ELITE",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-vend-39",
@@ -2048,7 +2140,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-46",
@@ -2061,33 +2154,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-47",
-  "nome": "Geslaine Tank",
-  "area": "Comercial / Vendas — Time SINERGIA",
-  "gestor": "Jhonathan Machado Silveira",
-  "aniversario": "03-13",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time SINERGIA de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-44",
   "nome": "Gilmar Vicente Machado",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "09-12",
   "admissao": "2026-11-25",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar de Logística",
   "alerta": "",
-  "desdeVersao": 7
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-31",
@@ -2100,20 +2182,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Coordenador do Time GERAÇÃO",
   "alerta": "",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-48",
-  "nome": "Gisa Alves",
-  "area": "Comercial / Vendas — Time SINERGIA",
-  "gestor": "Jhonathan Machado Silveira",
-  "aniversario": "07-31",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time SINERGIA de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-49",
@@ -2126,19 +2196,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-12",
   "nome": "Guilherme Pan",
-  "area": "Pós-venda",
-  "gestor": "",
+  "area": "Eletropostos",
+  "gestor": "Maicon Willian Ferreira",
   "aniversario": "10-17",
   "admissao": "2025-06-23",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista de O&M",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-05",
@@ -2151,7 +2224,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-pj-n09",
@@ -2164,32 +2238,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-06",
   "nome": "Isaque Jean de Souza",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "01-16",
   "admissao": "2026-09-22",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar de Logística",
-  "alerta": "Também consta na lista de PJs (Time DREAM, gestor Moises Henrique Wegener). Confirme o vínculo com o RH."
- },
- {
-  "id": "pes-vend-40",
-  "nome": "Ivaldo Manoel dos Santos Gomes",
-  "area": "Comercial / Vendas — Time PERFORMANCE",
-  "gestor": "Eduardo de Mattos Bau",
-  "aniversario": "04-04",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time PERFORMANCE de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "alerta": "Também consta na lista de PJs (Time DREAM, gestor Moises Henrique Wegener). Confirme o vínculo com o RH.",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-23",
@@ -2202,32 +2266,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
- },
- {
-  "id": "pes-vend-24",
-  "nome": "Jaciara Garcia",
-  "area": "Comercial / Vendas — Time ELITE",
-  "gestor": "Gabriel Moreli Machado Oliveira",
-  "aniversario": "11-19",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time ELITE de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-16",
   "nome": "Janaina de Souza Soares",
-  "area": "Financeiro",
-  "gestor": "",
+  "area": "Financiamentos",
+  "gestor": "Daniela Santos Estevão",
   "aniversario": "07-27",
   "admissao": "2026-01-21",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar Financeiro",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-45",
@@ -2240,7 +2294,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Aux. Administrativo (Jurídico)",
   "alerta": "",
-  "desdeVersao": 8
+  "desdeVersao": 8,
+  "lider": false
  },
  {
   "id": "pes-clt-17",
@@ -2252,19 +2307,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Instalador de Sistemas Fotovoltaicos",
-  "alerta": ""
+  "alerta": "",
+  "lider": false
  },
  {
   "id": "pes-clt-18",
   "nome": "Jesse de Sousa Melo",
   "area": "Engenharia",
-  "gestor": "",
+  "gestor": "Breno da Silva Leal",
   "aniversario": "03-27",
   "admissao": "2026-04-13",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar de Engenharia",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-50",
@@ -2277,7 +2335,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Coordenador do Time SINERGIA",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n11",
@@ -2290,20 +2349,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-07",
-  "nome": "Jonas William Prochnow",
-  "area": "Comercial / Vendas — Time DREAM",
-  "gestor": "Moises Henrique Wegener",
-  "aniversario": "10-30",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time DREAM de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n07",
@@ -2316,7 +2363,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n12",
@@ -2329,7 +2377,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n04",
@@ -2342,20 +2391,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultora",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-41",
-  "nome": "Juliana da Cunha Brunken",
-  "area": "Comercial / Vendas — Time PERFORMANCE",
-  "gestor": "Eduardo de Mattos Bau",
-  "aniversario": "09-29",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time PERFORMANCE de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n10",
@@ -2368,32 +2405,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário). Confirme o nome completo.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-19",
   "nome": "Kettlin Gumz da Silva",
-  "area": "Administrativo",
+  "area": "Facilities",
   "gestor": "",
   "aniversario": "03-29",
   "admissao": "2025-07-09",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Aux. Serviços Gerais",
-  "alerta": ""
- },
- {
-  "id": "pes-vend-08",
-  "nome": "Larissa Tamiris dos Santos",
-  "area": "Comercial / Vendas — Time DREAM",
-  "gestor": "Moises Henrique Wegener",
-  "aniversario": "04-09",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time DREAM de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-pj-n14",
@@ -2406,7 +2433,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-09",
@@ -2419,7 +2447,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-42",
@@ -2432,31 +2461,36 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Coordenador de O&M",
   "alerta": "",
-  "desdeVersao": 7
+  "desdeVersao": 7,
+  "lider": false
  },
  {
   "id": "pes-clt-20",
   "nome": "Leticia Rodrigues de Oliveira",
   "area": "Engenharia",
-  "gestor": "",
+  "gestor": "Breno da Silva Leal",
   "aniversario": "11-23",
   "admissao": "2025-04-17",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Assistente de Engenharia",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-21",
   "nome": "Lucas Alves",
-  "area": "Financeiro",
+  "area": "Contábil",
   "gestor": "",
   "aniversario": "09-22",
   "admissao": "2026-04-13",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista Contábil",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-10",
@@ -2469,19 +2503,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-22",
   "nome": "Luiz Nazareno Ferreira da Silva",
   "area": "Engenharia",
-  "gestor": "",
+  "gestor": "Breno da Silva Leal",
   "aniversario": "03-19",
   "admissao": "2025-11-24",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista de Engenharia",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-pj-n16",
@@ -2494,12 +2531,13 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-47",
   "nome": "Maicon Willian Ferreira",
-  "area": "Obras",
+  "area": "Eletropostos",
   "gestor": "",
   "aniversario": "12-14",
   "admissao": "2026-12-01",
@@ -2507,7 +2545,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Analista de O&M",
   "alerta": "",
-  "desdeVersao": 8
+  "desdeVersao": 14,
+  "lider": true
  },
  {
   "id": "pes-vend-25",
@@ -2520,7 +2559,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-vend-51",
@@ -2533,7 +2573,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-43",
@@ -2546,36 +2587,41 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Coordenador de O&M",
   "alerta": "",
-  "desdeVersao": 7
+  "desdeVersao": 7,
+  "lider": false
  },
  {
   "id": "pes-clt-23",
   "nome": "Maria Aparecida dos Santos",
-  "area": "Administrativo",
+  "area": "Facilities",
   "gestor": "",
   "aniversario": "10-13",
   "admissao": "2026-09-16",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Aux. Serviços Gerais",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-24",
   "nome": "Maria de Jesus Batalha dos Santos",
-  "area": "Administrativo",
+  "area": "Facilities",
   "gestor": "",
   "aniversario": "07-06",
   "admissao": "2026-07-13",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Aux. Serviços Gerais",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-46",
   "nome": "Matheus Gonçalves Barbosa",
-  "area": "Administrativo",
+  "area": "Tecnologia e Desenvolvimento de Sistemas",
   "gestor": "",
   "aniversario": "05-23",
   "admissao": "2026-11-30",
@@ -2583,19 +2629,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Analista de Desenvolvimento de Sistemas",
   "alerta": "",
-  "desdeVersao": 8
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-25",
   "nome": "Maxiel Andraski",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "02-10",
   "admissao": "2026-06-29",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar de Logística",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-52",
@@ -2608,43 +2657,50 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-26",
   "nome": "Maycon William Pereira Tavares",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "03-25",
   "admissao": "2025-11-25",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar de Logística",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-27",
   "nome": "Mayra Silvyane Lopes da Silva Conceição Rossi",
-  "area": "Administrativo",
-  "gestor": "",
+  "area": "Logística e motoristas",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "05-09",
   "admissao": "2026-05-18",
   "ativo": true,
   "vinculo": "CLT",
-  "cargo": "Analista de Treinamentos",
-  "alerta": ""
+  "cargo": "Analista de Logística",
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-28",
   "nome": "Mohana Augusta de Oliveira Montenegro",
-  "area": "Financeiro",
-  "gestor": "",
+  "area": "Financiamentos",
+  "gestor": "Daniela Santos Estevão",
   "aniversario": "04-26",
   "admissao": "2026-10-14",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar Financeiro",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-11",
@@ -2657,20 +2713,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Coordenador do Time DREAM",
   "alerta": "",
-  "desdeVersao": 11
- },
- {
-  "id": "pes-vend-12",
-  "nome": "Nereu Meurer",
-  "area": "Comercial / Vendas — Time DREAM",
-  "gestor": "Moises Henrique Wegener",
-  "aniversario": "08-12",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time DREAM de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-pj-n15",
@@ -2683,56 +2727,64 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário). Não é o Otavio Ruan da Cunha.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-55",
   "nome": "Otavio Ruan da Cunha",
-  "area": "Comercial / Vendas",
-  "gestor": "",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
   "aniversario": "03-05",
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
-  "cargo": "",
-  "alerta": ""
+  "cargo": "Consultor(a)",
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-48",
   "nome": "Paloma Lorena Zimerer Uchoa",
   "area": "Pós-venda",
-  "gestor": "",
+  "gestor": "Thiago Gabriel de Negredo Mendonça",
   "aniversario": "07-09",
   "admissao": "2026-12-03",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Assistente de Customer Success",
   "alerta": "",
-  "desdeVersao": 8
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-29",
   "nome": "Paulo Alexandre Santos Diniz",
   "area": "Pós-venda",
-  "gestor": "",
+  "gestor": "Thiago Gabriel de Negredo Mendonça",
   "aniversario": "08-15",
   "admissao": "2026-10-01",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista de Suporte",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-31",
   "nome": "Rafael Pereira",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "02-24",
   "admissao": "2026-11-03",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Motorista",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-32",
@@ -2744,7 +2796,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Líder de Suprimentos",
-  "alerta": ""
+  "alerta": "",
+  "lider": false
  },
  {
   "id": "pes-vend-53",
@@ -2757,7 +2810,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-26",
@@ -2770,44 +2824,36 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
- },
- {
-  "id": "pes-vend-13",
-  "nome": "Ruan Petterson Correa",
-  "area": "Comercial / Vendas — Time DREAM",
-  "gestor": "Moises Henrique Wegener",
-  "aniversario": "03-10",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time DREAM de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-33",
   "nome": "Salete Cardoso Domingos Brito",
-  "area": "Financeiro",
-  "gestor": "",
+  "area": "Financiamentos",
+  "gestor": "Daniela Santos Estevão",
   "aniversario": "09-01",
   "admissao": "2025-07-07",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Auxiliar Financeiro",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-34",
   "nome": "Samuel Correa",
   "area": "Logística e motoristas",
-  "gestor": "",
+  "gestor": "Andre Luciano Mello de Oliveira",
   "aniversario": "12-15",
   "admissao": "2026-09-22",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Motorista",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-42",
@@ -2820,7 +2866,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-32",
@@ -2833,7 +2880,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-33",
@@ -2846,7 +2894,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n18",
@@ -2859,7 +2908,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-35",
@@ -2871,44 +2921,37 @@ window.CONECTA_COLABORADORES_SEED = [
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista de Departamento Pessoal",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-clt-36",
   "nome": "Thiago Gabriel de Negredo Mendonça",
-  "area": "Engenharia",
+  "area": "Pós-venda",
   "gestor": "",
   "aniversario": "09-04",
   "admissao": "2025-10-27",
   "ativo": true,
   "vinculo": "CLT",
-  "cargo": "Auxiliar de Engenharia",
-  "alerta": ""
- },
- {
-  "id": "pes-vend-43",
-  "nome": "Tiago de Vargas Alberti",
-  "area": "Comercial / Vendas — Time PERFORMANCE",
-  "gestor": "Eduardo de Mattos Bau",
-  "aniversario": "10-14",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time PERFORMANCE de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "cargo": "Líder de Pós-venda",
+  "alerta": "",
+  "lider": true,
+  "desdeVersao": 14
  },
  {
   "id": "pes-clt-37",
   "nome": "Tiago Gomes Lima",
-  "area": "Financeiro",
+  "area": "Tecnologia e Desenvolvimento de Sistemas",
   "gestor": "",
   "aniversario": "12-04",
   "admissao": "2026-08-03",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista Contábil",
-  "alerta": ""
+  "alerta": "Mudou para Tecnologia e Desenvolvimento de Sistemas (14/12/2026). O cargo no cadastro do RH ainda é Analista Contábil: confirmar o cargo atual.",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-14",
@@ -2921,7 +2964,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-vend-15",
@@ -2934,20 +2978,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
- },
- {
-  "id": "pes-vend-16",
-  "nome": "Valter Mariano dos Santos Junior",
-  "area": "Comercial / Vendas — Time DREAM",
-  "gestor": "Moises Henrique Wegener",
-  "aniversario": "11-11",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time DREAM de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-pj-n03",
@@ -2960,7 +2992,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultora — Diamante",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-pj-n05",
@@ -2973,20 +3006,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor — Diamante",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário). Na escalação aparece só como “Vinicius”.",
-  "desdeVersao": 9
- },
- {
-  "id": "pes-vend-34",
-  "nome": "Viviane de Souza Antonio",
-  "area": "Comercial / Vendas — Time GERAÇÃO",
-  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
-  "aniversario": "08-11",
-  "admissao": "",
-  "ativo": true,
-  "vinculo": "PJ",
-  "cargo": "",
-  "alerta": "Não consta na escalação do Time GERAÇÃO de 09/12/2026. Confirme se continua na empresa.",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-vend-35",
@@ -2999,19 +3020,22 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 9
+  "desdeVersao": 9,
+  "lider": false
  },
  {
   "id": "pes-clt-39",
   "nome": "William Tamanini",
   "area": "Pós-venda",
-  "gestor": "",
+  "gestor": "Thiago Gabriel de Negredo Mendonça",
   "aniversario": "02-18",
   "admissao": "2026-09-17",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "Analista de Pós-venda",
-  "alerta": ""
+  "alerta": "",
+  "desdeVersao": 14,
+  "lider": false
  },
  {
   "id": "pes-vend-17",
@@ -3024,7 +3048,8 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
   "alerta": "",
-  "desdeVersao": 11
+  "desdeVersao": 11,
+  "lider": false
  },
  {
   "id": "pes-clt-41",
@@ -3037,12 +3062,98 @@ window.CONECTA_COLABORADORES_SEED = [
   "vinculo": "CLT",
   "cargo": "Analista Financeiro",
   "alerta": "",
-  "desdeVersao": 6
+  "desdeVersao": 6,
+  "lider": false
  }
 ];
 
 /* Pessoas retiradas do cadastro (aplicado também a quem já usava o painel). */
 window.CONECTA_COLABORADORES_REMOVIDOS = [
+ {
+  "nome": "Ariel Souza Centenaro",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Arthur Kalebe de Paula Lima",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Camila Lopes Rocha",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Carlos Eduardo de Oliveira",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Filipe Oliveira Schiling",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Geslaine Tank",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Gisa Alves",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Ivaldo Manoel dos Santos Gomes",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Jaciara Garcia",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Jonas William Prochnow",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Juliana da Cunha Brunken",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Larissa Tamiris dos Santos",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Nereu Meurer",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Ruan Petterson Correa",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Tiago de Vargas Alberti",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Valter Mariano dos Santos Junior",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
+ {
+  "nome": "Viviane de Souza Antonio",
+  "desdeVersao": 14,
+  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
+ },
  {
   "nome": "Henrique Xavier Klappoth",
   "desdeVersao": 13,
@@ -3801,6 +3912,20 @@ window.CONECTA_PROPOSTAS = [
  }
 ];
 
+// Organograma: diretoria e ramos (aba Pessoas › Organograma)
+window.CONECTA_ORG = {
+  diretoria: [
+    { nome: "Daniel Domingos", cargo: "CEO", cuida: "Comercial e Eletropostos", ramos: ["comercial", "eletropostos"] },
+    { nome: "Bianca Gonçalves", cargo: "CEO", cuida: "Operacional e Administrativo", ramos: ["operacoes", "adm"] }
+  ],
+  ramos: {
+    comercial: { nome: "Comercial", cor: "#e51786", icone: "zap", comercial: true },
+    eletropostos: { nome: "Eletropostos", cor: "#2563eb", icone: "zap", areas: ["Eletropostos"] },
+    operacoes: { nome: "Operações", cor: "#0d9488", icone: "sun", areas: ["Engenharia", "Obras", "Técnicos e eletricistas", "Pós-venda", "Logística e motoristas", "Suprimentos"] },
+    adm: { nome: "Administrativo", cor: "#7c3aed", icone: "note", areas: ["Financiamentos", "Financeiro", "Contábil", "Tecnologia e Desenvolvimento de Sistemas", "RH", "Facilities", "Administrativo"] }
+  }
+};
+
 </script>
   <script>
 /* =========================================================================
@@ -4001,6 +4126,7 @@ window.CONECTA_PROPOSTAS = [
           ex.aniversario = p.aniversario; ex.area = p.area; ex.gestor = p.gestor || "";
           ex.vinculo = p.vinculo || ex.vinculo || ""; ex.cargo = p.cargo || ex.cargo || ""; ex.alerta = p.alerta || "";
           if (p.admissao) ex.admissao = p.admissao;
+          ex.lider = p.lider === true;
         } else d.colaboradores.push(colabBase(p));
       })();
     });
@@ -5218,7 +5344,7 @@ window.CONECTA_PROPOSTAS = [
     return {
       id: c.id || uid("pes"), nome: String(c.nome || "").trim(), area: String(c.area || "").trim(), gestor: String(c.gestor || "").trim(),
       aniversario: c.aniversario || "", admissao: c.admissao || "", ativo: c.ativo !== false,
-      vinculo: c.vinculo === "CLT" || c.vinculo === "PJ" ? c.vinculo : "", cargo: String(c.cargo || "").trim(), alerta: String(c.alerta || "").trim()
+      vinculo: c.vinculo === "CLT" || c.vinculo === "PJ" ? c.vinculo : "", cargo: String(c.cargo || "").trim(), alerta: String(c.alerta || "").trim(), lider: c.lider === true
     };
   }
   // "MM-DD" válido?
@@ -5258,7 +5384,7 @@ window.CONECTA_PROPOSTAS = [
       if (!c.ativo || !c.nome) return;
       var rotArea = c.area ? " (" + c.area + ")" : "";
       var pub = publicoDaArea(c.area).slice();
-      if ((nomesGestores[norm(c.nome)] || /^(l[ií]der|coordenador|supervisor|gerente)/i.test(c.cargo)) && pub.indexOf("Liderança") === -1) pub.push("Liderança");
+      if ((nomesGestores[norm(c.nome)] || c.lider || /^(l[ií]der|coordenador|supervisor|gerente)/i.test(c.cargo)) && pub.indexOf("Liderança") === -1) pub.push("Liderança");
       var sufV = c.vinculo ? " (" + c.vinculo + ")" : "";
       var infoV = c.vinculo === "CLT" ? " Vínculo: CLT" + (c.cargo ? " — " + c.cargo : "") + "." : c.vinculo === "PJ" ? " Vínculo: PJ (prestador de serviço)." : "";
       var quemAssina = c.gestor ? "pelo gestor " + c.gestor : "pela liderança";
@@ -5563,6 +5689,160 @@ window.CONECTA_PROPOSTAS = [
       (e.prioridade === "alta" ? '<span class="tag tag-alta" style="margin-left:auto">marco</span>' : "") + "</button>";
   }
 
+  /* ------------------------------------------------------------------ *
+   * Organograma — montado a partir do cadastro de Pessoas
+   * ------------------------------------------------------------------ */
+  var ORG = window.CONECTA_ORG || { diretoria: [], ramos: {} };
+  var RX_LIDER = /^(l[ií]der|coordenador|coordenadora|supervisor|supervisora|gerente|diretor|diretora)/i;
+  function ehLider(c) { return c.lider === true || RX_LIDER.test(c.cargo || ""); }
+  function orgPendente(c) { return /não consta na escalação/i.test(c.alerta || ""); }
+  function montarOrganograma() {
+    var ativos = estado.colaboradores.filter(function (c) { return c.ativo; });
+    var porArea = {};
+    ativos.forEach(function (c) { var a = c.area || "Sem área"; (porArea[a] = porArea[a] || []).push(c); });
+    var ord = function (l) {
+      return l.slice().sort(function (a, b) {
+        return (ehLider(a) ? 0 : 1) - (ehLider(b) ? 0 : 1) || (orgPendente(a) ? 1 : 0) - (orgPendente(b) ? 1 : 0) || a.nome.localeCompare(b.nome, "pt-BR");
+      });
+    };
+    var caixa = function (titulo, lista) {
+      lista = ord(lista);
+      return { titulo: titulo, lideres: lista.filter(ehLider), membros: lista.filter(function (c) { return !ehLider(c); }), total: lista.length };
+    };
+    var usados = {}, ramos = {};
+    Object.keys(ORG.ramos).forEach(function (id) {
+      var r = ORG.ramos[id], out = { id: id, r: r, caixas: [], gestao: [] };
+      if (r.comercial) {
+        var outros = [];
+        Object.keys(porArea).forEach(function (a) {
+          if (!/^Comercial/i.test(a)) return;
+          usados[a] = true;
+          var m = a.match(/Time\s+(.+)$/i);
+          if (m) out.caixas.push(caixa("Time " + m[1], porArea[a]));
+          else if (/gest[aã]o/i.test(a)) out.gestao = out.gestao.concat(porArea[a]);
+          else outros = outros.concat(porArea[a]);
+        });
+        out.caixas.sort(function (a, b) { return b.total - a.total || a.titulo.localeCompare(b.titulo); });
+        if (outros.length) {
+          var cx = caixa(outros.length === 1 && /SDR/i.test(outros[0].cargo) ? "SDR" : "Comercial (sem time)", outros);
+          cx.semTitLider = true; out.caixas.push(cx);
+        }
+      } else {
+        (r.areas || []).forEach(function (a) { if (porArea[a]) { usados[a] = true; out.caixas.push(caixa(a, porArea[a])); } });
+      }
+      ramos[id] = out;
+    });
+    var resto = Object.keys(porArea).filter(function (a) { return !usados[a]; });
+    var ultimo = Object.keys(ramos).pop();
+    if (resto.length && ultimo) ramos[ultimo].caixas = ramos[ultimo].caixas.concat(resto.map(function (a) { return caixa(a, porArea[a]); }));
+    Object.keys(ramos).forEach(function (id) { ramos[id].total = ramos[id].gestao.length + ramos[id].caixas.reduce(function (a, c) { return a + c.total; }, 0); });
+    return { ramos: ramos, total: ativos.length };
+  }
+  var PARTICULAS = { da: 1, de: 1, do: 1, das: 1, dos: 1, e: 1 };
+  function partesNome(nome) { return String(nome || "").trim().split(/\s+/).filter(function (p) { return !PARTICULAS[p.toLowerCase()]; }); }
+  function iniciais(nome) { var p = partesNome(nome); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
+  function nomeCurto(nome) { var p = partesNome(nome); return p.length <= 2 ? p.join(" ") : p[0] + " " + p[p.length - 1]; }
+  function nomeDuplo(nome) {
+    var p = String(nome || "").trim().split(/\s+/), out = [p[0]];
+    for (var i = 1; i < p.length; i++) { out.push(p[i]); if (!PARTICULAS[p[i].toLowerCase()]) break; }
+    return out.join(" ");
+  }
+  function cargoCurto(c) { return String(c.cargo || "").replace(/\s+do Time\s+.+$/i, ""); }
+  function orgAv(c, cls) { return '<span class="org-av ' + (cls || "") + '" aria-hidden="true">' + esc(iniciais(c.nome)) + "</span>"; }
+  function orgTitulo(c) { return esc(c.nome + (c.cargo ? " · " + c.cargo : "") + (c.vinculo ? " · " + c.vinculo : "")); }
+  function orgLider(c) {
+    return '<button class="org-lid" data-colab-editar="' + esc(c.id) + '" title="' + orgTitulo(c) + '">' + orgAv(c, "org-av-l") +
+      '<span class="org-lid-txt"><b>' + esc(nomeCurto(c.nome)) + "</b>" + (c.cargo ? "<small>" + esc(cargoCurto(c)) + "</small>" : "") + "</span></button>";
+  }
+  function orgChip(c, dup) {
+    var nm = dup && dup[nomeCurto(c.nome)] > 1 ? nomeDuplo(c.nome) : nomeCurto(c.nome);
+    return '<button class="org-chip" data-colab-editar="' + esc(c.id) + '" title="' + orgTitulo(c) + '">' + orgAv(c) + "<span>" + esc(nm) + "</span></button>";
+  }
+  function orgCaixa(cx, cor, modo) {
+    var lid = cx.lideres.length ? '<div class="org-lids">' + cx.lideres.map(orgLider).join("") + "</div>" :
+      (cx.semTitLider ? "" : '<p class="org-semlider">Sem liderança definida</p>');
+    var mem = "";
+    if (cx.membros.length) {
+      if (modo === "geral") {
+        var mx = 4, vis = cx.membros.slice(0, mx);
+        mem = '<div class="org-pilha">' + vis.map(function (c) { return orgAv(c); }).join("") +
+          (cx.membros.length > mx ? '<span class="org-av org-av-mais">+' + (cx.membros.length - mx) + "</span>" : "") +
+          "<small>" + cx.membros.length + (cx.membros.length === 1 ? " pessoa" : " pessoas") + "</small></div>";
+      } else {
+        var dup = {}; cx.membros.forEach(function (c) { var k = nomeCurto(c.nome); dup[k] = (dup[k] || 0) + 1; });
+        mem = '<div class="org-chips">' + cx.membros.map(function (c) { return orgChip(c, dup); }).join("") + "</div>";
+      }
+    }
+    return '<div class="org-caixa" style="--cor:' + cor + '">' + (cx.semCab ? "" : '<div class="org-caixa-cab"><b>' + esc(cx.titulo) + "</b><em>" + cx.total + "</em></div>") + lid + mem + "</div>";
+  }
+  function orgRamo(rm, modo) {
+    var r = rm.r;
+    var gestao = rm.gestao.length ? '<div class="org-gestao"><small>Gestão dos times</small>' + rm.gestao.map(orgLider).join("") + "</div>" : "";
+    if (rm.caixas.length === 1 && rm.caixas[0].titulo === r.nome) rm.caixas[0].semCab = true;
+    return '<div class="org-filho org-ramo org-ramo-' + rm.id + '" style="--cor:' + r.cor + '"><div class="org-ramo-cab"><b>' + esc(r.nome) + "</b><em>" + rm.total + "</em></div>" + gestao +
+      '<div class="org-caixas">' + rm.caixas.map(function (c) { return orgCaixa(c, r.cor, modo); }).join("") + "</div></div>";
+  }
+  function htmlOrganograma(modo, soCeo) {
+    var o = montarOrganograma();
+    var lista = ORG.diretoria.filter(function (d, i) { return soCeo == null || i === soCeo; });
+    var dirs = lista.map(function (d) {
+      var rs = d.ramos.filter(function (id) { return o.ramos[id]; });
+      var n = rs.reduce(function (a, id) { return a + o.ramos[id].total; }, 0);
+      return '<div class="org-filho org-ceo org-ceo-' + rs.join("-") + '"><div class="org-ceo-card">' + orgAv(d, "org-av-ceo") +
+        "<div><small>" + esc(d.cargo) + "</small><b>" + esc(d.nome) + "</b><span>" + esc(d.cuida) + " · " + n + " pessoas</span></div></div>" +
+        '<div class="org-filhos">' + rs.map(function (id) { return orgRamo(o.ramos[id], modo); }).join("") + "</div></div>";
+    }).join("");
+    return '<div class="org org-' + modo + (soCeo != null ? " org-so-ceo" : "") + '">' +
+      (soCeo == null ? '<div class="org-raiz"><div class="org-raiz-card"><img src="data:image/png;base64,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" alt=""><div><b>Catarinna’s Energia Solar</b><small>' + o.total + " pessoas</small></div></div></div>" : "") +
+      '<div class="org-filhos org-dirs">' + dirs + "</div></div>";
+  }
+  function renderOrganograma() {
+    var modo = ui.orgModo || "geral", o = montarOrganograma();
+    var semLider = Object.keys(o.ramos).reduce(function (a, id) { return a.concat(o.ramos[id].caixas.filter(function (c) { return !c.lideres.length && !c.semTitLider; }).map(function (c) { return c.titulo; })); }, []);
+    return '<section class="card org-card"><div class="org-barra"><div class="pes-seg" role="group" aria-label="Visão do organograma">' +
+      '<button data-org-modo="geral" class="' + (modo === "geral" ? "ativo" : "") + '" aria-pressed="' + (modo === "geral") + '">Visão geral</button>' +
+      '<button data-org-modo="nomes" class="' + (modo === "nomes" ? "ativo" : "") + '" aria-pressed="' + (modo === "nomes") + '">Com todos os nomes</button></div>' +
+      '<button class="btn" data-acao="org-pdf">' + ic("download") + " Salvar em PDF</button></div>" +
+      '<div class="org-rolagem">' + htmlOrganograma(modo) + "</div>" +
+      '<p class="org-nota">' + ic("info") + " Passe o mouse para ver nome completo, cargo e vínculo; clique para editar o cadastro." +
+      (semLider.length ? " Sem liderança definida: " + esc(semLider.join(", ")) + " (marque “Lidera a área” no cadastro de quem lidera)." : "") + "</p></section>";
+  }
+  function imprimirOrganograma() {
+    var temaAntes = document.documentElement.getAttribute("data-tema");
+    document.documentElement.setAttribute("data-tema", "claro");
+    var hoje = hojeISO().split("-").reverse().join("/");
+    var paginas = [["Organograma · Visão geral", htmlOrganograma("geral")]].concat(ORG.diretoria.map(function (d, i) {
+      return ["Organograma · " + d.nome + " (" + d.cuida + ")", htmlOrganograma("nomes", i)];
+    }));
+    var area = document.createElement("div");
+    area.id = "printOrg";
+    area.innerHTML = paginas.map(function (p) {
+      return '<div class="org-pg"><div class="org-pg-in"><div class="org-print-cab"><b>' + esc(p[0]) + "</b><span>Catarinna’s Energia Solar · atualizado em " + hoje + "</span></div>" + p[1] + "</div></div>";
+    }).join("");
+    area.style.cssText = "position:absolute;left:-20000px;top:0;display:block";
+    document.body.appendChild(area);
+    $$(".org-pg-in", area).forEach(function (pg) {
+      var melhor = { w: 1500, z: 0 };
+      [1500, 1700, 1900, 2200].forEach(function (w) {
+        pg.style.width = w + "px";
+        var z = Math.min(1, 1500 / w, 1030 / pg.scrollHeight);
+        if (z > melhor.z) melhor = { w: w, z: z };
+      });
+      pg.style.width = melhor.w + "px"; pg.style.zoom = melhor.z;
+    });
+    area.style.cssText = "";
+    var st = document.createElement("style");
+    st.textContent = "@page { size: 420mm 297mm; margin: 8mm; }";
+    document.head.appendChild(st); document.body.classList.add("print-org");
+    var feito = false;
+    function limpar() {
+      if (feito) return; feito = true; area.remove(); st.remove(); document.body.classList.remove("print-org");
+      if (temaAntes) document.documentElement.setAttribute("data-tema", temaAntes); else document.documentElement.removeAttribute("data-tema");
+      window.removeEventListener("afterprint", limpar);
+    }
+    window.addEventListener("afterprint", limpar);
+    setTimeout(function () { window.print(); setTimeout(limpar, 500); }, 250);
+  }
   function renderPessoas() {
     var cs = estado.colaboradores.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
     var ativos = cs.filter(function (c) { return c.ativo; }).length;
@@ -5585,6 +5865,11 @@ window.CONECTA_PROPOSTAS = [
       '<div class="pes-acoes"><button class="btn btn-primario" data-acao="novo-colab">' + ic("plus") + " Adicionar pessoa</button>" +
       '<button class="btn" data-acao="importar-colab">' + ic("upload") + " Importar lista</button>" +
       '<button class="btn btn-amarelo" data-acao="exportar-colab"' + (cs.length ? "" : " disabled") + ">" + ic("download") + " Exportar pessoas</button>" + "</div></section>";
+    var modo = ui.pesModo || "lista";
+    html += '<div class="pes-seg pes-modo" role="tablist" aria-label="Visão">' +
+      '<button data-pes-modo="lista" role="tab" aria-selected="' + (modo === "lista") + '" class="' + (modo === "lista" ? "ativo" : "") + '">' + ic("calendar") + " Datas e cadastro</button>" +
+      '<button data-pes-modo="org" role="tab" aria-selected="' + (modo === "org") + '" class="' + (modo === "org" ? "ativo" : "") + '">' + ic("users") + " Organograma</button></div>";
+    if (modo === "org") return html + renderOrganograma();
 
     html += '<section class="kpis kpis-4">' +
       kpi("Pessoas ativas", ativos, nCLT + " CLT · " + nPJ + " PJ" + (nND ? " · " + nND + " sem vínculo" : "") + (cs.length - ativos ? " · " + (cs.length - ativos) + " inativas" : ""), "users", CAT.pessoas.cor, "") +
@@ -5666,6 +5951,7 @@ window.CONECTA_PROPOSTAS = [
       '<label class="full">Gestor(a)<input class="input" name="gestor" maxlength="80" value="' + esc(c.gestor) + '" placeholder="Opcional: quem assina o parabéns"></label>' +
       '<div><div class="form-rot">Aniversário (dia e mês)</div><div class="pes-dm"><select class="input" name="dia">' + opsDia + '</select><select class="input" name="mes">' + opsMes + '</select></div><span class="dica">Não guardamos o ano de nascimento.</span></div>' +
       '<label>Data de admissão<input class="input" type="date" name="admissao" value="' + esc(c.admissao) + '"><span class="dica">Gera o tempo de casa (ou boas-vindas, se for em ' + ANO_BASE + ").</span></label>" +
+      '<label class="full pes-check" style="display:flex"><input type="checkbox" name="lider"' + (c.lider ? " checked" : "") + '><span><b>Lidera a área</b><small>Aparece no topo da área no organograma, mesmo que o cargo não diga “líder” ou “coordenador”.</small></span></label>' +
       '<label class="full pes-check" style="display:flex"><input type="checkbox" name="ativo"' + (c.ativo ? " checked" : "") + '><span><b>Ativo</b><small>Desmarque para manter o cadastro sem gerar datas no calendário.</small></span></label>' +
       '<div class="full erro-form" id="erroColab" role="alert"></div></div></form>' +
       '<div class="modal-rodape"><button class="btn" data-fechar>Cancelar</button><button class="btn btn-primario" id="btnSalvarColab">' + ic("save") + " Salvar</button></div>";
@@ -5676,7 +5962,7 @@ window.CONECTA_PROPOSTAS = [
       var fd = new FormData(form);
       var dd = fd.get("dia"), mm = fd.get("mes");
       if ((dd && !mm) || (!dd && mm)) { $("#erroColab").textContent = "Informe o dia e o mês do aniversário."; return; }
-      var dados = { nome: (fd.get("nome") || "").trim(), area: (fd.get("area") || "").trim(), gestor: (fd.get("gestor") || "").trim(), vinculo: fd.get("vinculo") || "", cargo: (fd.get("cargo") || "").trim(), aniversario: dd && mm ? pad(Number(mm)) + "-" + pad(Number(dd)) : "", admissao: fd.get("admissao") || "", ativo: !!fd.get("ativo") };
+      var dados = { nome: (fd.get("nome") || "").trim(), area: (fd.get("area") || "").trim(), gestor: (fd.get("gestor") || "").trim(), vinculo: fd.get("vinculo") || "", cargo: (fd.get("cargo") || "").trim(), aniversario: dd && mm ? pad(Number(mm)) + "-" + pad(Number(dd)) : "", admissao: fd.get("admissao") || "", ativo: !!fd.get("ativo"), lider: !!fd.get("lider") };
       try {
         var salvo = salvarColab(dados, id || null);
         fecharModal(); renderConteudo(); atualizarBadge();
@@ -6095,6 +6381,8 @@ window.CONECTA_PROPOSTAS = [
       }));
       return;
     }
+    if ((a = alvo.getAttribute("data-pes-modo"))) { ui.pesModo = a; renderConteudo(); return; }
+    if ((a = alvo.getAttribute("data-org-modo"))) { ui.orgModo = a; renderConteudo(); return; }
     if (alvo.hasAttribute("data-pes-vinc")) { ui.pesVinc = alvo.getAttribute("data-pes-vinc"); renderConteudo(); return; }
     if ((a = alvo.getAttribute("data-colab-editar"))) { abrirFormColab(a); return; }
     if ((a = alvo.getAttribute("data-colab-excluir"))) {
@@ -6117,6 +6405,7 @@ window.CONECTA_PROPOSTAS = [
       case "tema": break;
       case "prop-apresentar": abrirApresentacao(0); break;
       case "prop-pdf": imprimirPropostas(); break;
+      case "org-pdf": imprimirOrganograma(); break;
       case "prop-xlsx": baixarBlob("propostas-endomarketing-" + ANO_BASE + ".xlsx", gerarXLSX(PROPOSTAS, "Propostas " + ANO_BASE, COLS_PROP)); toast("Planilha das propostas gerada.", "ok"); break;
       case "ics-teste": var t = porId("teste-calendario"); if (t) { baixar("teste-catarinnas-conecta.ics", gerarICS([t]), "text/calendar;charset=utf-8"); toast("Arquivo .ics do evento de teste gerado.", "ok"); } break;
       case "pedir-permissao":
