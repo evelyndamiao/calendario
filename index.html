@@ -936,6 +936,11 @@ textarea.input { resize: vertical; min-height: 80px; }
 .org-pilha { flex-wrap: wrap; row-gap: 4px; }
 [data-tema="escuro"] .org-av:not(.org-av-l):not(.org-av-ceo) { color: color-mix(in srgb, var(--cor, #e51786) 55%, #fff); background: color-mix(in srgb, var(--cor, #e51786) 28%, var(--card)); }
 [data-tema="escuro"] .org-pilha .org-av-mais { color: var(--texto-2); background: var(--fundo); }
+.org-sdrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.org-sdr { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed color-mix(in srgb, var(--cor) 55%, var(--linha)); background: var(--card); border-radius: 999px; padding: 3px 10px 3px 4px; font: inherit; font-size: 13px; font-weight: 700; color: var(--texto); cursor: pointer; }
+.org-sdr em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .6px; color: #fff; background: var(--cor); border-radius: 999px; padding: 2px 7px; }
+.org-sdr .org-av { width: 24px; height: 24px; font-size: 10px; }
+.org-sdr:hover { background: color-mix(in srgb, var(--cor) 9%, var(--card)); }
 
 </style>
 </head>
@@ -1012,7 +1017,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 14;
+window.CONECTA_SEED_VERSION = 15;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -1782,6 +1787,20 @@ window.CONECTA_COLABORADORES_SEED = [
   "desdeVersao": 14
  },
  {
+  "id": "pes-vend-18",
+  "nome": "Camila Lopes Rocha",
+  "area": "Comercial / Vendas — Time SINERGIA",
+  "gestor": "Jhonathan Machado Silveira",
+  "aniversario": "05-02",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "SDR",
+  "alerta": "",
+  "desdeVersao": 15,
+  "lider": false
+ },
+ {
   "id": "pes-vend-36",
   "nome": "Carlos Alberto Zap",
   "area": "Comercial / Vendas — Time PERFORMANCE",
@@ -2004,6 +2023,20 @@ window.CONECTA_COLABORADORES_SEED = [
   "lider": false
  },
  {
+  "id": "pes-sdr-01",
+  "nome": "Erica Gomes",
+  "aniversario": "",
+  "admissao": "",
+  "vinculo": "",
+  "alerta": "SDR do Time ELITE (dez/2026). Falta a data de nascimento e o vínculo (CLT ou PJ).",
+  "area": "Comercial / Vendas — Time ELITE",
+  "gestor": "Gabriel Moreli Machado Oliveira",
+  "cargo": "SDR",
+  "desdeVersao": 15,
+  "ativo": true,
+  "lider": false
+ },
+ {
   "id": "pes-pj-n02",
   "nome": "Eridan da Silva Souza Borba",
   "area": "Comercial / Vendas — Time GERAÇÃO",
@@ -2090,15 +2123,15 @@ window.CONECTA_COLABORADORES_SEED = [
  {
   "id": "pes-clt-10",
   "nome": "Filipe Gonçalves Corrêa",
-  "area": "Comercial / Vendas",
-  "gestor": "",
+  "area": "Comercial / Vendas — Time PERFORMANCE",
+  "gestor": "Eduardo de Mattos Bau",
   "aniversario": "11-27",
   "admissao": "2026-10-16",
   "ativo": true,
   "vinculo": "CLT",
   "cargo": "SDR",
   "alerta": "",
-  "desdeVersao": 14,
+  "desdeVersao": 15,
   "lider": false
  },
  {
@@ -2183,6 +2216,20 @@ window.CONECTA_COLABORADORES_SEED = [
   "cargo": "Coordenador do Time GERAÇÃO",
   "alerta": "",
   "desdeVersao": 9,
+  "lider": false
+ },
+ {
+  "id": "pes-vend-48",
+  "nome": "Gisa Alves",
+  "area": "Comercial / Vendas — Time DREAM",
+  "gestor": "Moises Henrique Wegener",
+  "aniversario": "07-31",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "SDR",
+  "alerta": "",
+  "desdeVersao": 15,
   "lider": false
  },
  {
@@ -2392,6 +2439,20 @@ window.CONECTA_COLABORADORES_SEED = [
   "cargo": "Consultora",
   "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
   "desdeVersao": 9,
+  "lider": false
+ },
+ {
+  "id": "pes-vend-41",
+  "nome": "Juliana da Cunha Brunken",
+  "area": "Comercial / Vendas — Time GERAÇÃO",
+  "gestor": "Giovane Samuel Vaz Franco de Oliveira",
+  "aniversario": "09-29",
+  "admissao": "",
+  "ativo": true,
+  "vinculo": "PJ",
+  "cargo": "SDR",
+  "alerta": "",
+  "desdeVersao": 15,
   "lider": false
  },
  {
@@ -3080,11 +3141,6 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
   "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
  },
  {
-  "nome": "Camila Lopes Rocha",
-  "desdeVersao": 14,
-  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
- },
- {
   "nome": "Carlos Eduardo de Oliveira",
   "desdeVersao": 14,
   "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
@@ -3100,11 +3156,6 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
   "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
  },
  {
-  "nome": "Gisa Alves",
-  "desdeVersao": 14,
-  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
- },
- {
   "nome": "Ivaldo Manoel dos Santos Gomes",
   "desdeVersao": 14,
   "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
@@ -3116,11 +3167,6 @@ window.CONECTA_COLABORADORES_REMOVIDOS = [
  },
  {
   "nome": "Jonas William Prochnow",
-  "desdeVersao": 14,
-  "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
- },
- {
-  "nome": "Juliana da Cunha Brunken",
   "desdeVersao": 14,
   "motivo": "Não consta na última escalação do time comercial — retirado em 14/12/2026"
  },
@@ -5707,7 +5753,8 @@ window.CONECTA_ORG = {
     };
     var caixa = function (titulo, lista) {
       lista = ord(lista);
-      return { titulo: titulo, lideres: lista.filter(ehLider), membros: lista.filter(function (c) { return !ehLider(c); }), total: lista.length };
+      var ehSdr = function (c) { return !ehLider(c) && /^SDR\b/i.test(c.cargo || ""); };
+      return { titulo: titulo, lideres: lista.filter(ehLider), sdrs: lista.filter(ehSdr), membros: lista.filter(function (c) { return !ehLider(c) && !ehSdr(c); }), total: lista.length };
     };
     var usados = {}, ramos = {};
     Object.keys(ORG.ramos).forEach(function (id) {
@@ -5724,7 +5771,7 @@ window.CONECTA_ORG = {
         });
         out.caixas.sort(function (a, b) { return b.total - a.total || a.titulo.localeCompare(b.titulo); });
         if (outros.length) {
-          var cx = caixa(outros.length === 1 && /SDR/i.test(outros[0].cargo) ? "SDR" : "Comercial (sem time)", outros);
+          var cx = caixa("Comercial (sem time)", outros);
           cx.semTitLider = true; out.caixas.push(cx);
         }
       } else {
@@ -5761,16 +5808,18 @@ window.CONECTA_ORG = {
   function orgCaixa(cx, cor, modo) {
     var lid = cx.lideres.length ? '<div class="org-lids">' + cx.lideres.map(orgLider).join("") + "</div>" :
       (cx.semTitLider ? "" : '<p class="org-semlider">Sem liderança definida</p>');
-    var mem = "";
+    var mem = (cx.sdrs || []).length ? '<div class="org-sdrs">' + cx.sdrs.map(function (c) {
+      return '<button class="org-sdr" data-colab-editar="' + esc(c.id) + '" title="' + orgTitulo(c) + '"><em>SDR</em>' + orgAv(c) + "<span>" + esc(nomeCurto(c.nome)) + "</span></button>";
+    }).join("") + "</div>" : "";
     if (cx.membros.length) {
       if (modo === "geral") {
         var mx = 4, vis = cx.membros.slice(0, mx);
-        mem = '<div class="org-pilha">' + vis.map(function (c) { return orgAv(c); }).join("") +
+        mem += '<div class="org-pilha">' + vis.map(function (c) { return orgAv(c); }).join("") +
           (cx.membros.length > mx ? '<span class="org-av org-av-mais">+' + (cx.membros.length - mx) + "</span>" : "") +
-          "<small>" + cx.membros.length + (cx.membros.length === 1 ? " pessoa" : " pessoas") + "</small></div>";
+          "<small>+ " + cx.membros.length + (cx.membros.length === 1 ? " pessoa" : " pessoas") + "</small></div>";
       } else {
         var dup = {}; cx.membros.forEach(function (c) { var k = nomeCurto(c.nome); dup[k] = (dup[k] || 0) + 1; });
-        mem = '<div class="org-chips">' + cx.membros.map(function (c) { return orgChip(c, dup); }).join("") + "</div>";
+        mem += '<div class="org-chips">' + cx.membros.map(function (c) { return orgChip(c, dup); }).join("") + "</div>";
       }
     }
     return '<div class="org-caixa" style="--cor:' + cor + '">' + (cx.semCab ? "" : '<div class="org-caixa-cab"><b>' + esc(cx.titulo) + "</b><em>" + cx.total + "</em></div>") + lid + mem + "</div>";
