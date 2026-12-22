@@ -1017,7 +1017,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 18;
+window.CONECTA_SEED_VERSION = 19;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -1284,7 +1284,7 @@ window.CONECTA_SEED = [
     id: "pascoa", titulo: "Páscoa", data: "2027-03-28",
     categoria: "comemoracao", tipo: "tradicional", publico: ["Todos os colaboradores", "Famílias"], prioridade: "alta",
     contexto: "Data móvel do calendário cristão; em 2027 cai em 28/03. Uma das datas mais esperadas pelos colaboradores.",
-    sugestao: "Entrega de chocolates (sexta 26/03 é feriado — entregar na quinta 25/03) com cartão 'Renovar a energia'.",
+    sugestao: "Ação interna na segunda, 22/03, com a equipe reunida: café da manhã, mural “Renove a energia” e chocolate com cartão para os presentes (ver aba Propostas).",
     antecedencia: "30 dias",
     fonte: "Calendário de datas móveis 2027 (Páscoa em 28/03)",
     fonteUrl: "https://visu.network/br/artigos/feriados-2027/"
@@ -3256,6 +3256,13 @@ window.CONECTA_SEED_ATUALIZACOES = [
    "contexto": "Data do Decreto nº 23.569/1933, que regulamentou a profissão. Em 2026 cai numa sexta-feira, 5 dias antes da confraternização (16/12).",
    "sugestao": "Post/card de homenagem no dia 11/12 e reconhecimento aos engenheiros(as) na confraternização de 16/12, com certificado ou brinde simbólico."
   }
+ },
+ {
+  "id": "pascoa",
+  "desdeVersao": 19,
+  "campos": {
+   "sugestao": "Ação interna na segunda, 22/03, com a equipe reunida: café da manhã, mural “Renove a energia” e chocolate com cartão para os presentes (ver aba Propostas)."
+  }
  }
 ];
 
@@ -3270,7 +3277,7 @@ window.CONECTA_EIXOS = {
   cuidado: { nome: "Cuidado e bem-estar", cor: "#0d9488" },
   pertencimento: { nome: "Pertencimento e celebração", cor: "#7c3aed" }
 };
-window.CONECTA_PROPOSTAS_VERSAO = 2;
+window.CONECTA_PROPOSTAS_VERSAO = 4;
 window.CONECTA_PROPOSTAS = [
  {
   "id": "kickoff",
@@ -3492,8 +3499,8 @@ window.CONECTA_PROPOSTAS = [
       "itens": [
        "Janeiro: Energia para 2027 (lançada no Kickoff)",
        "Fevereiro: Carnaval",
-       "Março: Semana do Consumidor",
-       "Abril: Páscoa",
+       "Março: Semana do Consumidor e Páscoa (28/03)",
+       "Abril: Arranque do 2º trimestre",
        "Maio: Dia das Mães",
        "Junho: Arraiá / São João"
       ]
@@ -3607,6 +3614,64 @@ window.CONECTA_PROPOSTAS = [
   "responsavel": "Endomarketing + Comercial + Pós-venda",
   "esforco": "Baixo",
   "antecedencia": "15 dias"
+ },
+ {
+  "id": "pascoa",
+  "titulo": "Páscoa Catarinna’s — Renove a energia",
+  "eixo": "pertencimento",
+  "prioritaria": false,
+  "quando": "Segunda-feira, 22/03, quando todos estão reunidos (semana da Páscoa, que é 28/03)",
+  "eventos": [
+   {
+    "data": "2027-03-22",
+    "titulo": "Páscoa Catarinna’s — café da manhã, mural e entrega dos chocolates"
+   }
+  ],
+  "objetivo": "Um momento simples e caprichado de Páscoa no dia em que a equipe toda está reunida: café, mural e um mimo para cada pessoa presente.",
+  "comoFazer": [
+   "Recepção decorada para a Páscoa na segunda, 22/03",
+   "Café da manhã de Páscoa no início da reunião",
+   "Mural “Renove a energia”: cada um escreve o que quer renovar",
+   "Entrega de um chocolate com cartão assinado pela diretoria para os presentes, e foto para o WhatsApp"
+  ],
+  "adaptacao": "Aproveita a segunda-feira em que todos já estão juntos, sem logística de entrega fora da sede. A mensagem liga a Páscoa ao tema da empresa: renovação e energia.",
+  "publico": [
+   "Todos os colaboradores"
+  ],
+  "responsavel": "Endomarketing + RH",
+  "esforco": "Médio",
+  "antecedencia": "30 dias",
+  "detalhes": [
+   {
+    "titulo": "Como organizar",
+    "secoes": [
+     {
+      "t": "Na segunda, 22/03",
+      "itens": [
+       "Montar a decoração e o mural antes da equipe chegar",
+       "Café no início, antes ou junto da reunião",
+       "Entrega dos chocolates no fim, com foto da equipe em frente ao mural"
+      ]
+     },
+     {
+      "t": "Quantidade",
+      "itens": [
+       "Só para quem estiver presente na reunião",
+       "Base: confirmar com os coordenadores quantas pessoas costumam vir às segundas",
+       "Comprar uma pequena margem para quem chegar depois"
+      ]
+     },
+     {
+      "t": "Para decidir até fevereiro",
+      "itens": [
+       "Orçamento por pessoa (chocolate + cartão + café)",
+       "Fornecedor do chocolate e prazo de entrega",
+       "Arte do cartão e do mural (Endomarketing)"
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "trabalhador",
@@ -6101,15 +6166,17 @@ window.CONECTA_ORG = {
     if ((estado.propostasVersao || 1) >= ver) return;
     var validos = {};
     PROPOSTAS.forEach(function (p) { propIds(p).forEach(function (id, i) { validos[id] = { p: p, e: p.eventos[i] }; }); });
+    var refazer = {};
     estado.eventos = estado.eventos.filter(function (ev) {
       if (!ev.propostaId) return true;
       var v = validos[ev.id];
-      if (!v || v.p.id !== ev.propostaId) return false;
+      if (!v || v.p.id !== ev.propostaId) { if (propPorId(ev.propostaId)) refazer[ev.propostaId] = true; return false; }
       ev.titulo = propTituloEvento(v.p, v.e); ev.data = v.e.data; ev.dataFim = v.e.dataFim || "";
       ev.contexto = v.p.objetivo; ev.sugestao = v.p.comoFazer.join("; ") + ". " + v.p.adaptacao; ev.publico = v.p.publico.slice();
       return true;
     });
     Object.keys(estado.propostas || {}).forEach(function (id) { if (!propPorId(id)) delete estado.propostas[id]; });
+    Object.keys(refazer).forEach(function (id) { try { adicionarProposta(propPorId(id)); } catch (e) { /* datas inválidas: ignora */ } });
     estado.propostasVersao = ver;
     salvar();
   }
@@ -6212,13 +6279,6 @@ window.CONECTA_ORG = {
 
     html += lista.length ? '<section class="prop-grade">' + lista.map(cardProposta).join("") + "</section>" :
       '<section class="card"><p class="pes-nada">Nenhuma proposta com esses filtros.</p></section>';
-
-    html += '<section class="card prop-fora"><h2 class="card-titulo">' + ic("info") + "O que ficou de fora e por quê</h2><ul>" +
-      "<li><b>Rituais que pertencem à cultura de outras empresas</b> (gritos de guerra, sinos de venda, fóruns de cultura): se a Catarinna’s quiser rituais assim, o ideal é criar os próprios.</li>" +
-      "<li><b>Competição nova entre os times comerciais:</b> o comercial já tem a corrida de vendas com premiação; no lugar dela entra a Campanha de Vendas do Mês.</li>" +
-      "<li><b>Datas que já estão no nosso calendário</b> (Dia da Mulher, Mães, Pais, Outubro Rosa, Novembro Azul, Dia do RH…): seguem como estão, com as sugestões de ação que já têm.</li>" +
-      "<li><b>Homenagens a profissões que não temos ou com datas a conferir</b> (Jurídico, Financeiro, Marketing): a referência tinha datas inconsistentes; só entram depois de confirmadas.</li>" +
-      "</ul></section>";
     return html;
   }
 
