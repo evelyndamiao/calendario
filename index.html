@@ -1037,7 +1037,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 20;
+window.CONECTA_SEED_VERSION = 21;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -1711,16 +1711,16 @@ window.CONECTA_SEED = [
 window.CONECTA_COLABORADORES_SEED = [
  {
   "id": "pes-pj-n17",
-  "nome": "Abdiel Cardoso",
+  "nome": "Abdiel Symon Cardoso",
   "area": "Comercial / Vendas — Time ELITE",
   "gestor": "Gabriel Moreli Machado Oliveira",
-  "aniversario": "",
+  "aniversario": "04-24",
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "Consultor(a)",
-  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 11,
+  "alerta": "",
+  "desdeVersao": 21,
   "lider": false
  },
  {
@@ -1741,13 +1741,13 @@ window.CONECTA_COLABORADORES_SEED = [
   "nome": "Ana Laura de Campos Pereira",
   "area": "Comercial / Vendas — Time HUNTERS",
   "gestor": "Cicero Rhuan de Souza Pereira",
-  "aniversario": "",
+  "aniversario": "04-25",
   "admissao": "",
   "ativo": true,
   "vinculo": "PJ",
   "cargo": "Consultora",
-  "alerta": "Falta a data de nascimento (sem aniversário no calendário).",
-  "desdeVersao": 9,
+  "alerta": "",
+  "desdeVersao": 21,
   "lider": false
  },
  {
@@ -3150,6 +3150,11 @@ window.CONECTA_COLABORADORES_SEED = [
 
 /* Pessoas retiradas do cadastro (aplicado também a quem já usava o painel). */
 window.CONECTA_COLABORADORES_REMOVIDOS = [
+ {
+  "nome": "Abdiel Cardoso",
+  "desdeVersao": 21,
+  "motivo": "Nome corrigido para Abdiel Symon Cardoso (backup de 23/12/2026)"
+ },
  {
   "nome": "Samuel Correa",
   "desdeVersao": 17,
