@@ -948,6 +948,19 @@ textarea.input { resize: vertical; min-height: 80px; }
 .sl-anoslide .sl-ano b { font-size: 19px; }
 .sl-anoslide .sl-ano span { font-size: 13px; padding: 3px 6px; }
 .sl-anoslide .sl-leg { margin-top: 10px; }
+/* avaliações de experiência */
+.exp-linha { display: grid; grid-template-columns: 54px 64px 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; border: 1px solid var(--linha); border-left: 4px solid #2563eb; background: var(--card); border-radius: 10px; padding: 7px 10px; margin-bottom: 6px; font: inherit; color: var(--texto); cursor: pointer; }
+.exp-linha:hover { background: color-mix(in srgb, #2563eb 6%, var(--card)); }
+.exp-data { font-weight: 800; font-size: 15px; line-height: 1.1; }
+.exp-data small { display: block; font-size: 11px; font-weight: 600; color: var(--texto-3); }
+.exp-marco { font-size: 12px; font-weight: 800; color: #2563eb; background: color-mix(in srgb, #2563eb 12%, var(--card)); border-radius: 999px; padding: 2px 8px; text-align: center; }
+.exp-nome b { display: block; font-size: 14px; }
+.exp-nome small { display: block; font-size: 12px; color: var(--texto-2); }
+.exp-quando { font-size: 12.5px; font-weight: 700; color: var(--texto-2); white-space: nowrap; }
+.exp-perto { border-left-color: #d97706; } .exp-perto .exp-quando { color: #d97706; }
+.exp-atraso { border-left-color: #dc2626; } .exp-atraso .exp-quando { color: #dc2626; }
+.exp-ok { border-left-color: var(--ok); opacity: .75; } .exp-ok .exp-quando { color: var(--ok); }
+@media (max-width: 520px) { .exp-linha { grid-template-columns: 48px 1fr auto; } .exp-marco { display: none; } }
 
 </style>
 </head>
@@ -1024,7 +1037,7 @@ textarea.input { resize: vertical; min-height: 80px; }
      interno      -> evento interno do sistema (teste)
    ========================================================================= */
 
-window.CONECTA_SEED_VERSION = 19;
+window.CONECTA_SEED_VERSION = 20;
 
 window.CONECTA_CATEGORIAS = {
   feriado:       { nome: "Feriado / ponto facultativo", cor: "#64748b", fundo: "#eef1f5" },
@@ -1877,7 +1890,7 @@ window.CONECTA_COLABORADORES_SEED = [
   "lider": false
  },
  {
-  "id": "pes-clt-42",
+  "id": "pes-clt-50",
   "nome": "Claiton Cardoso Domingos",
   "area": "Logística e motoristas",
   "gestor": "Andre Luciano Mello de Oliveira",
@@ -4341,6 +4354,11 @@ window.CONECTA_ORG = {
   var STATUS = { pendente: "Pendente", planejado: "Planejado", concluido: "Concluído" };
 
   // Regras de lembretes (seção 6 do briefing)
+  var ETAPAS_EXP = [
+    { dias: 7, acao: "Enviar o formulário de avaliação ao gestor" },
+    { dias: 3, acao: "Cobrar a avaliação preenchida" },
+    { dias: 1, acao: "Confirmar a decisão com o gestor e registrar no RH" }
+  ];
   var ETAPAS = [
     { dias: 30, acao: "Iniciar o planejamento" },
     { dias: 15, acao: "Definir a ação e os materiais" },
@@ -4468,7 +4486,7 @@ window.CONECTA_ORG = {
       resultadosTestes: {},
       propostas: {},
       colaboradores: (window.CONECTA_COLABORADORES_SEED || []).map(colabBase),
-      pessoasConfig: { aniversarios: true, tempoCasa: true, boasVindas: true },
+      pessoasConfig: { aniversarios: true, tempoCasa: true, boasVindas: true, experiencia: true },
       criadoEm: new Date().toISOString(),
       atualizadoEm: new Date().toISOString()
     };
@@ -4629,7 +4647,7 @@ window.CONECTA_ORG = {
         return { key: ev.id + "|c" + i, ev: ev, quando: new Date(l.quando), acao: l.acao, etapa: l.rotulo || "Demonstração" };
       });
     }
-    var etapas = ev.prioridade === "baixa" ? ETAPAS.filter(function (e) { return e.dias === 7; }) : ETAPAS;
+    var etapas = ev.pessoaTipo === "experiencia" ? ETAPAS_EXP : ev.prioridade === "baixa" ? ETAPAS.filter(function (e) { return e.dias === 7; }) : ETAPAS;
     var base = pd(ev.data);
     var desde = ev.lembretesDesde && dataValida(ev.lembretesDesde) ? pd(ev.lembretesDesde) : null;
     return etapas.map(function (et) {
@@ -5454,7 +5472,7 @@ window.CONECTA_ORG = {
 
   EXECUTORES[9] = function () {
     var salvoCfg = clonar(estado.pessoasConfig);
-    estado.pessoasConfig = { aniversarios: true, tempoCasa: true, boasVindas: true };
+    estado.pessoasConfig = { aniversarios: true, tempoCasa: true, boasVindas: true, experiencia: true };
     var c = salvarColab({ nome: "Pessoa Teste QA", area: "Engenharia", aniversario: "02-29", admissao: (ANO_BASE - 5) + "-03-10", ativo: true });
     try {
       var aniv = porId("pessoa-aniv-" + c.id), casa = porId("pessoa-casa-" + c.id);
@@ -5720,9 +5738,16 @@ window.CONECTA_ORG = {
     d.pessoasConfig = {
       aniversarios: cfg.aniversarios !== false,
       tempoCasa: cfg.tempoCasa !== false,
-      boasVindas: cfg.boasVindas !== false
+      boasVindas: cfg.boasVindas !== false,
+      experiencia: cfg.experiencia !== false
     };
     d.colaboradores = d.colaboradores.map(colabBase);
+    // Corrige códigos repetidos (duas pessoas com o mesmo id): o segundo ganha um código novo
+    var vistos = {};
+    d.colaboradores.forEach(function (c) {
+      if (vistos[c.id]) { var k = 2; while (vistos[c.id + "-" + k]) k++; c.id = c.id + "-" + k; }
+      vistos[c.id] = true;
+    });
     return d;
   }
   function colabBase(c) {
@@ -5760,6 +5785,11 @@ window.CONECTA_ORG = {
   // Lista dos eventos que o cadastro deve gerar
   // O calendário cobre o fechamento do ano anterior (a partir de 01/11) e o ano-base inteiro
   var INICIO_COBERTURA = (ANO_BASE - 1) + "-11-01";
+  var EXP_MARCOS = [
+    { dias: 30, rotulo: "Fim do 1º período de experiência (30 dias)", sugestao: "Gestor preenche a avaliação de 30 dias e decide com o RH: segue para o 2º período ou encerra o contrato. Registrar a decisão e dar o retorno à pessoa até a data." },
+    { dias: 60, rotulo: "Avaliação de acompanhamento (60 dias)", sugestao: "Conversa de feedback entre gestor e colaborador(a): pontos fortes, o que melhorar e combinados até os 90 dias. Registrar no RH." },
+    { dias: 90, rotulo: "Fim do período de experiência (90 dias)", sugestao: "Avaliação final: efetivar ou encerrar até a data. Depois dos 90 dias o contrato passa a ser por prazo indeterminado. Registrar a decisão no RH e comunicar a pessoa." }
+  ];
   function eventosDesejados() {
     var cfg = estado.pessoasConfig, lista = [];
     var nomesGestores = {};
@@ -5802,6 +5832,20 @@ window.CONECTA_ORG = {
           }
         }
       });
+      if (cfg.experiencia && c.vinculo === "CLT" && /^\d{4}-\d{2}-\d{2}$/.test(c.admissao)) {
+        EXP_MARCOS.forEach(function (mk) {
+          var dExp = iso(addDias(pd(c.admissao), mk.dias - 1));
+          if (dExp < INICIO_COBERTURA || dExp > ANO_BASE + "-12-31") return;
+          lista.push(Object.assign({}, comum, {
+            id: "pessoa-exp" + mk.dias + "-" + c.id, pessoaTipo: "experiencia",
+            titulo: "Avaliação de experiência " + mk.dias + " dias — " + c.nome + sufV,
+            data: dExp, prioridade: "alta", antecedencia: "7 dias", publico: pub.concat(pub.indexOf("RH") === -1 ? ["RH"] : []),
+            contexto: mk.rotulo + " de " + c.nome + rotArea + ", admitido(a) em " + fmtData(c.admissao) + (c.cargo ? " como " + c.cargo : "") +
+              ". " + mk.dias + "º dia contando o dia da admissão como o 1º." + (c.gestor ? " Gestor(a): " + c.gestor + "." : "") + " Gerado automaticamente a partir do cadastro de Pessoas.",
+            sugestao: mk.sugestao
+          }));
+        });
+      }
       if (cfg.boasVindas && /^\d{4}-\d{2}-\d{2}$/.test(c.admissao) && c.admissao >= INICIO_COBERTURA) {
         lista.push(Object.assign({}, comum, {
           id: "pessoa-integra-" + c.id, pessoaTipo: "boas-vindas", titulo: "Boas-vindas — " + c.nome + sufV + " · integração",
@@ -5824,7 +5868,7 @@ window.CONECTA_ORG = {
     });
     desejados.forEach(function (d) {
       var ev = porId(d.id);
-      if (!ev) { var novo = eventoBase(d); novo.lembretesDesde = hojeISO(); estado.eventos.push(novo); mudou = true; return; }
+      if (!ev) { var novo = eventoBase(d); novo.lembretesDesde = d.pessoaTipo === "experiencia" ? "" : hojeISO(); estado.eventos.push(novo); mudou = true; return; }
       var fixos = ["titulo", "data", "publico", "categoria", "tipo", "contexto", "fonte", "pessoaId", "pessoaTipo", "antecedencia", "vinculo"];
       if (ev.data !== d.data) limparLembretes(ev.id);
       fixos.forEach(function (k) {
@@ -6053,7 +6097,7 @@ window.CONECTA_ORG = {
     var pref = (ano || ANO_BASE) + "-" + pad(mes + 1);
     return ordenados(estado.eventos.filter(function (e) { return e.pessoaId && e.data.slice(0, 7) === pref; }));
   }
-  function iconePessoa(t) { return t === "aniversario" ? "🎂" : t === "tempo-casa" ? "🏅" : "👋"; }
+  function iconePessoa(t) { return t === "aniversario" ? "🎂" : t === "tempo-casa" ? "🏅" : t === "experiencia" ? "📋" : "👋"; }
   function seloVinculo(v) {
     return v ? '<span class="vb vb-' + v.toLowerCase() + '" title="' + (v === "PJ" ? "Prestador(a) de serviço — PJ" : "Colaborador(a) registrado(a) — CLT") + '">' + v + "</span>" : "";
   }
@@ -6231,6 +6275,24 @@ window.CONECTA_ORG = {
     window.addEventListener("afterprint", limpar);
     setTimeout(function () { window.print(); setTimeout(limpar, 500); }, 250);
   }
+  function cardExperiencia() {
+    if (!estado.pessoasConfig.experiencia) return "";
+    var hoje = hojeISO(), lim = iso(addDias(pd(hoje), 30)), atras = iso(addDias(pd(hoje), -15));
+    var evs = estado.eventos.filter(function (e) { return e.pessoaTipo === "experiencia" && e.data >= atras && e.data <= lim && (e.data >= hoje || e.status !== "concluido"); })
+      .sort(function (a, b) { return a.data.localeCompare(b.data) || a.titulo.localeCompare(b.titulo); });
+    var linhas = evs.map(function (e) {
+      var c = colabPorId(e.pessoaId) || {}, d = pd(e.data), dias = difDias(pd(hoje), d);
+      var marco = (e.id.match(/^pessoa-exp(\d+)-/) || [])[1];
+      var quando = dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias > 0 ? "em " + dias + " dias" : (e.status === "concluido" ? "feita" : "atrasada");
+      var cls = e.status === "concluido" ? "exp-ok" : dias < 0 ? "exp-atraso" : dias <= 3 ? "exp-perto" : "";
+      return '<button class="exp-linha ' + cls + '" data-evento="' + esc(e.id) + '"><span class="exp-data">' + pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "<small>" + DIAS[d.getDay()] + "</small></span>" +
+        '<span class="exp-marco">' + marco + " dias</span><span class=\"exp-nome\"><b>" + esc(c.nome || e.titulo) + "</b><small>" + esc([c.cargo, c.area, c.gestor ? "gestor(a): " + c.gestor : ""].filter(Boolean).join(" · ")) + "</small></span>" +
+        '<span class="exp-quando">' + (e.status === "concluido" ? "✓ feita" : quando) + "</span></button>";
+    }).join("");
+    return '<section class="card"><h2 class="card-titulo">📋 Avaliações de experiência <span class="pes-qtd">' + evs.length + "</span></h2>" +
+      '<p class="sub" style="margin:-4px 0 10px">CLTs: 30, 60 e 90 dias depois da admissão (o dia da admissão conta como o 1º). Próximos 30 dias e pendentes dos últimos 15. Abra a avaliação e marque como concluída quando o gestor entregar.</p>' +
+      (linhas || '<div class="pes-nada">Nenhuma avaliação nos próximos 30 dias.</div>') + "</section>";
+  }
   function renderPessoas() {
     var cs = estado.colaboradores.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
     var ativos = cs.filter(function (c) { return c.ativo; }).length;
@@ -6266,6 +6328,7 @@ window.CONECTA_ORG = {
       kpi("Boas-vindas", nBoas, "admissões em " + ANO_BASE, "sun", CAT.colaboradores.cor, "") + "</section>";
 
     html += '<div class="painel-grade"><div class="painel-col">';
+    html += cardExperiencia();
     // Mês a mês
     html += '<section class="card"><h2 class="card-titulo">' + ic("calendar") + "Mês a mês: nov/" + (ANO_BASE - 1) + " a dez/" + ANO_BASE + "</h2>";
     if (!evs.length) {
@@ -6292,7 +6355,8 @@ window.CONECTA_ORG = {
     html += '<section class="card"><h2 class="card-titulo">' + ic("zap") + "O que gerar no calendário</h2><div class=\"pes-cfg\">" +
       cfgCheck("aniversarios", cfg.aniversarios, "Aniversários", "Prioridade baixa: lembrete 7 dias antes.") +
       cfgCheck("tempoCasa", cfg.tempoCasa, "Tempo de casa", "Marcos de 1, 5, 10, 15… anos têm prioridade alta (lembretes 30/15/7/1). Os demais, baixa.") +
-      cfgCheck("boasVindas", cfg.boasVindas, "Boas-vindas", "Para admissões em " + ANO_BASE + ". Prioridade média (lembretes 30/15/7/1).") + "</div>" +
+      cfgCheck("boasVindas", cfg.boasVindas, "Boas-vindas", "Para admissões em " + ANO_BASE + ". Prioridade média (lembretes 30/15/7/1).") +
+      cfgCheck("experiencia", cfg.experiencia, "Avaliações de experiência (CLT)", "30, 60 e 90 dias depois da admissão, contando o dia da admissão como 1º dia. Lembretes 7, 3 e 1 dia antes.") + "</div>" +
       '<p class="sub" style="margin:12px 0 0">Status, observações, prioridade e sugestão dessas datas podem ser editados no próprio evento e são mantidos. Nome e data sempre vêm do cadastro.</p></section>';
 
     html += '<section class="card"><h2 class="card-titulo">' + ic("info") + "Privacidade (LGPD)</h2><ul class=\"regras\">" +
